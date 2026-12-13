@@ -9,8 +9,10 @@ export default function Collaborations(){
   const [query,setQuery] = useState('')
   const [all,setAll] = useState(false)
   useEffect(() => observeReveals(grid.current.children), [query,all])
-  const term = query.trim().toLowerCase()
-  const matches = COLLABORATIONS.brands.filter(({name})=>name.toLowerCase().includes(term))
+  const term = query.trim().toLowerCase().replaceAll('.', '')
+  const matches = COLLABORATIONS.brands.filter(({name, aliases = ''}) =>
+    (name + ' ' + aliases).toLowerCase().replaceAll('.', '').includes(term)
+  )
   return <section id="collaborations" aria-labelledby="brands-heading">
     <div className="directory" data-rise>
       <div><div className="ornament" aria-hidden="true"><Flower/></div>
