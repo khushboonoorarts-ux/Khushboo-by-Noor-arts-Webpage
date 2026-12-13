@@ -185,7 +185,6 @@ main,footer {color:var(--ink)}
 main h2, .dark main h2 {font:500 clamp(42px,4.4vw,86px)/1.07 var(--display);letter-spacing:-.05em;color:inherit;margin:18px 0 24px}
 main h2 em {color:var(--accent)}
 .brands svg,.wine svg,.story a svg {transition:transform .35s}
-.brands a:hover svg {transform:translate(3px,-3px)}
 .story a:hover svg,.wine:hover svg {transform:translateX(4px)}
 .split {display:grid;grid-template-columns:1fr 1fr;align-items:center}
 .split p,.directory p,.split address {font-size:clamp(15px,1.12vw,19px);line-height:1.85;max-width:45ch;font-style:normal}
@@ -198,14 +197,7 @@ main h2 em {color:var(--accent)}
 .story a {display:inline-flex;align-items:center;gap:24px;border-bottom:1px solid;padding:6px 0;color:var(--accent);font-size:14px}
 .story a {margin-top:18px}
 #collaborations,#contact {padding:7% 8%}
-.directory,.directory label,.brands a,.footline,.fine,.footline nav,.footline div,.fine a,.methods a {display:flex;align-items:center}
-.directory {justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
-.directory p {max-width:none}
-.directory label {border-bottom:1px solid #a78b77;gap:14px;padding:12px 0}
-.directory input {background:transparent;width:220px}
-.brands {display:grid;grid-template-columns:repeat(4,1fr);gap:0 4%}
-.brands a {gap:5px;font:clamp(20px,1.8vw,34px) var(--display)}
-.brands svg {width:18px;color:var(--accent)}
+.footline,.fine,.footline nav,.footline div,.fine a,.methods a {display:flex;align-items:center}
 
 #location {background:#bb854c16;grid-template-columns:45% 55%}
 #location>div:first-child {padding:14% 8% 14% 18%}
@@ -251,18 +243,13 @@ footer a:hover,footer button:hover {color:var(--accent)}
   .story {padding:10%}
   #location>div:first-child {padding:12%}
   .actions {flex-wrap:wrap;gap:18px}
-  .brands {grid-template-columns:repeat(3,1fr)}
   .intro p {font-size:15px}
 }
 @media(max-width:760px){
-  .split,#location,.directory {display:block}
+  .split,#location {display:block}
   .shade {display:none}
   .craft {min-height:0;aspect-ratio:1.15}
   .story,#location>div:first-child,#collaborations,#contact {padding:54px 6%}
-  .directory label {margin-top:22px}
-  .directory {margin-bottom:14px}
-  .brands {grid-template-columns:repeat(2,1fr);column-gap:6%}
-  .brands a {font-size:18px}
   .atlas {min-height:clamp(350px,73vw,490px)}
   .methods {font-size:14px;margin-bottom:42px}
 
@@ -289,9 +276,6 @@ footer a:hover,footer button:hover {color:var(--accent)}
   .campaign {object-position:55% top}
   #hero:after {background:linear-gradient(90deg,#fff5e6ed,#fff2dfcc 38%,transparent 64%)}
   .intro .wine {padding:15px 18px;gap:12px}
-}
-@media(min-width:761px) and (max-width:900px){
-  .brands {grid-template-columns:repeat(2,1fr)}
 }
 
 /* Opening title and embroidered silk panels */
@@ -331,14 +315,45 @@ footer a:hover,footer button:hover {color:var(--accent)}
 
 /* Label showcase */
 #collaborations {position:relative;background:linear-gradient(120deg,#ba935311,transparent 55%,#ba935314)}
-.brands {gap:14px}
-.brands a {position:relative;justify-content:center;align-items:center;height:clamp(130px,12vw,208px);padding:22px;background:#fffefb;border:1px solid #a67a492e;color:#51182a;transition:transform .4s,box-shadow .4s,border-color .4s}
-.brands a:hover,.brands a:focus-visible {color:var(--wine);transform:translateY(-4px);border-color:#b88952;box-shadow:0 16px 36px #54230c12}
-.brands img {width:76%;height:80%;object-fit:contain;transition:transform .5s}
-.brands img:not([hidden])+span {position:absolute;opacity:0;bottom:8%;font:10px var(--body);text-transform:uppercase;letter-spacing:.16em;transition:opacity .3s}
-.brands a:is(:focus-visible,:hover) img {transform:translateY(-9%) scale(.93)}
-.brands a:is(:focus-visible,:hover) img+span {opacity:1}
-.brands svg {position:absolute;right:12px;top:12px;color:#865535}
+#collaborations {text-align:center}
+#brands-heading {margin:12px 0;font-size:clamp(36px,4.4vw,76px)}
+.directory p {margin:auto;text-wrap:balance;line-height:1.5}
+.directory label {
+  display:flex;align-items:center;gap:12px;margin:24px auto 32px;
+  max-width:440px;padding:0 18px;border:1px solid #ac8a5d88;border-radius:32px;
+  color:var(--accent);background:var(--ivory)
+}
+.directory label:focus-within {border-color:currentColor;box-shadow:0 0 0 2px var(--accent)}
+.directory input:focus-visible {outline:none}
+.directory input {background:transparent;flex:1;min-width:0;font-size:16px;height:46px;color:var(--ink)}
+.brands {
+  display:flex;flex-wrap:wrap;justify-content:center;--cell:25%
+}
+.brands:empty {display:none}
+.brands a {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:20px 0;background:#fffefa;color:#5a2331;
+  width:var(--cell);box-shadow:0 0 0 .5px #b7966f99;
+  transition:background .3s
+}
+/* Center the printed marks, accounting for white margins in wide wordmark files. */
+.brand-mark {
+  width:76%;max-width:190px;height:clamp(76px,7vw,112px);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;mix-blend-mode:multiply;
+  transition:transform .4s var(--ease-out)
+}
+.brand-mark img {flex:none;max-width:100%;object-fit:contain;height:auto;width:auto;max-height:100%}
+.brand-mark .wordmark {max-height:none;max-width:none}
+.brand-mark img:not([hidden]) + i {display:none}
+.brand-mark i {font:italic 36px var(--display);letter-spacing:-.06em}
+.brand-name {display:flex;align-items:center;gap:6px;font:600 13px var(--body)}
+.brand-name svg {color:#976438;width:14px;height:14px}
+.brands a:focus-visible {outline:2px solid var(--wine);outline-offset:-3px}
+@media(hover:hover) {
+  .brands a:hover {background:#fff5e6}
+  .brands a:hover svg {transform:translate(2px,-2px)}
+  .brands a:hover .brand-mark {transform:scale(1.04)}
+}
 #collaborations button {
   display:flex;
   margin:36px auto 0;
@@ -353,11 +368,17 @@ footer a:hover,footer button:hover {color:var(--accent)}
   transition:background .25s,color .25s,transform .25s;
 }
 #collaborations button:is(:hover,:focus-visible) {background:var(--accent);color:var(--ivory);border-color:var(--accent)}
+@media(max-width:900px){
+  .brands {--cell:50%}
+}
 @media(max-width:760px){
-  .brands {gap:8px}
-  .brands a {padding:14px;height:116px}
-  .brands svg {right:6px;top:6px;width:14px}
-  .brands img:not([hidden])+span {font-size:9px;letter-spacing:.07em}
+  #collaborations {padding:38px 5%}
+  .directory p {font-size:14px;max-width:30ch}
+  .directory label {margin:18px auto 22px}
+  .brands a {padding:14px 0;gap:10px}
+  .brand-mark {height:clamp(56px,16vw,85px)}
+  .brand-name {font-size:clamp(11px,3vw,13px);gap:4px}
+  #collaborations button {margin-top:24px}
 }
 
 /* The opaque page moves above a stationary skyline. */
