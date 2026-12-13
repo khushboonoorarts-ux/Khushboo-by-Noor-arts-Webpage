@@ -17,8 +17,8 @@ export default {
         'dark-text': '#e5e5e5',
       },
       fontFamily: {
-        'serif': ['Playfair Display', 'serif'],
-        'sans': ['Poppins', 'sans-serif'],
+        'serif': ['Cormorant Garamond', 'serif'],
+        'sans': ['DM Sans Variable', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

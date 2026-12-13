@@ -10,15 +10,17 @@
     "start": "vite"
   },
   "dependencies": {
+    "@emailjs/browser": "^3.11.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "framer-motion": "^10.16.16",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-helmet-async": "^2.0.4",
+    "react-icons": "^4.12.0",
     "react-scroll": "^1.9.0",
     "react-slick": "^0.30.3",
-    "slick-carousel": "^1.8.1",
-    "framer-motion": "^10.16.16",
-    "react-helmet-async": "^2.0.4",
-    "@emailjs/browser": "^3.11.0",
-    "react-icons": "^4.12.0"
+    "slick-carousel": "^1.8.1"
   },
   "devDependencies": {
     "@types/react": "^18.2.43",

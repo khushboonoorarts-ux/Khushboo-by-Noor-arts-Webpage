@@ -10,7 +10,7 @@ const ranges = [
 
 export default function BulkOfferings() {
   return <section id="bulk-offerings">
-    <div className="ornament"><Flower/></div>
+    <div className="ornament" data-rise><Flower/></div>
     <h2 data-rise>Our <em>Collections</em></h2>
     <div className="ranges">
       {ranges.map(([image,title,description,alt],i)=>
