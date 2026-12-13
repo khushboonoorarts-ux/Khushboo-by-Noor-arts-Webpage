@@ -97,7 +97,7 @@ body,.dark body { background:var(--ivory) }
 .identity small {display:block;text-align:center;font:600 9px var(--body);letter-spacing:3px;text-transform:uppercase;margin-top:6px}
 .mast nav {margin:auto;gap:clamp(18px,2.5vw,52px);font-size:14px}
 .mast nav a {padding:7px 0;border-bottom:1px solid transparent}
-.mast nav a:is(:hover,[aria-current]),.actions a:last-child {color:var(--accent);border-bottom:1px solid}
+.mast nav a:is(:hover,[aria-current]),.intro .actions a:last-child {color:var(--accent);border-bottom:1px solid}
 .mast button {font-size:20px;padding:8px}
 .menu {display:none}
 .wine {background:#782238;color:white;gap:10px;padding:12px 21px;border-radius:5px;font-size:14px;font-weight:500;transition:background .2s}
@@ -114,7 +114,7 @@ body,.dark body { background:var(--ivory) }
 .intro p {text-wrap:balance;font-size:clamp(16px,1.22vw,21px);line-height:1.7;max-width:min(27em,41vw)}
 .actions {gap:32px;margin-top:30px;font-size:14px;font-weight:500}
 .actions .wine {padding:17px 26px;gap:20px}
-.actions a:last-child {padding:4px 0}
+.intro .actions a:last-child {padding:4px 0}
 .paging {position:absolute;bottom:6%;gap:12px;font:13px var(--body);letter-spacing:1px}
 .paging button {border:1px solid #62433280;padding:11px;border-radius:50%;font-size:17px}
 .paging button:hover {background:#ffffff80}
@@ -194,7 +194,7 @@ main h2 em {color:var(--accent)}
 .story {padding:12% 14%;position:relative;overflow:hidden}
 .story>svg {position:absolute;right:-12%;top:-12%;width:50%;opacity:.08}
 .story p {margin:1em 0;color:#f3dfd5}
-.story a,#collaborations button,#location .actions button {display:inline-flex;align-items:center;gap:24px;border-bottom:1px solid;padding:6px 0;color:var(--accent);font-size:14px}
+.story a,#collaborations button {display:inline-flex;align-items:center;gap:24px;border-bottom:1px solid;padding:6px 0;color:var(--accent);font-size:14px}
 .story a {margin-top:18px}
 #collaborations,#contact {padding:7% 8%}
 .directory,.directory label,.brands a,.footline,.fine,.footline nav,.footline div,.fine a,.methods a {display:flex;align-items:center}
@@ -209,10 +209,25 @@ main h2 em {color:var(--accent)}
 #collaborations button {margin-top:32px}
 #location {background:#ae824917;grid-template-columns:45% 55%}
 #location>div:first-child {padding:14% 8% 14% 18%}
-#location p {margin-top:14px}
-.atlas {position:relative;align-self:stretch;background:center/cover url('/assets/lahore.jpg');display:grid;place-items:center;min-height:390px}
-.atlas button {display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:30px;color:white;background:#64172c;box-shadow:0 4px 24px #34130740}
-.atlas iframe {position:absolute;width:100%;height:100%}
+#location p,#location address {display:flex;align-items:flex-start;gap:14px}
+#location p {margin-top:16px}
+#location :is(p,address) svg {margin-top:.35em;width:1.1em;height:1.1em;color:var(--accent);flex:none}
+.atlas {position:relative;align-self:stretch;min-height:clamp(440px,37vw,815px);overflow:hidden;background:#eadbc2}
+.atlas>img,.atlas iframe {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.atlas>img {transition:opacity .35s}
+.atlas[data-open="true"]>img {opacity:0}
+.map-toolbar {position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;height:72px;font-size:14px;color:var(--ink)}
+.atlas[data-open="true"] .map-toolbar {background:var(--ivory)}
+.map-toolbar button {display:flex;align-items:center;justify-content:center;gap:9px;min-width:136px;min-height:46px;margin-left:auto;font-weight:600;border-radius:24px;background:#fffaf0;color:#64172c;box-shadow:0 3px 18px #30061045;transition:background .25s,color .25s}
+.map-toolbar button svg {font-size:18px}
+.map-toolbar button:hover,.atlas[data-open="true"] button {background:#64172c;color:white}
+.map-toolbar button:focus-visible {outline:3px solid #fff;box-shadow:0 0 0 6px #64172c}
+#store-map {position:absolute;inset:72px 0 0;background:var(--ivory);color:var(--ink)}
+#store-map [role=status] {display:grid;place-items:center;height:100%}
+@media(max-width:420px){
+  .map-toolbar {padding-inline:12px;font-size:13px}
+  .map-toolbar button {min-width:122px}
+}
 #contact {gap:9%;align-items:start}
 .methods {display:grid;justify-items:start;gap:18px;margin-top:32px;font-size:15px}
 .methods a {gap:14px;overflow-wrap:anywhere}
@@ -249,7 +264,7 @@ footer a:hover,footer button:hover {color:var(--accent)}
   .directory {margin-bottom:14px}
   .brands {grid-template-columns:repeat(2,1fr);column-gap:6%}
   .brands a {font-size:18px;padding:18px 0}
-  .atlas {min-height:295px}
+  .atlas {min-height:clamp(350px,73vw,490px)}
   .methods {font-size:14px;margin-bottom:42px}
 
   .footline nav {order:3;width:100%;gap:14px;flex-wrap:wrap;font-size:13px}
