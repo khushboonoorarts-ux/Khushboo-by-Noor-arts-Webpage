@@ -9,12 +9,12 @@ export const CONTACT = {
   whatsapp: '923214757537',
   email: 'Khushboobynoorarts@gmail.com',
   address: {
-    shopNumber: 'Shop No. [6 A]',
+    shopNumber: 'Shop 6 A',
     street: 'Chuna Mandi chowk',
     city: 'Azam Market Lahore',
     province: 'Punjab',
     country: 'Pakistan',
-    full: 'Shop No. [6 A], Chuna Mandi chowk, Azam Market Lahore, Punjab, Pakistan',
+    full: 'Shop 6 A, Chuna Mandi chowk, Azam Market Lahore, Punjab, Pakistan',
     directions: 'Near Ichhra Bazaar, accessible from Mall Road',
   },
   hours: {
@@ -38,107 +38,42 @@ export const SOCIAL_LINKS = {
 // Navigation Items
 export const NAV_ITEMS = [
   { name: 'Home', to: 'hero' },
-  { name: 'Bulk Offerings', to: 'bulk-offerings' },
-  { name: 'About', to: 'about' },
-  { name: 'Collaborations', to: 'collaborations' },
+  { name: 'Collections', to: 'bulk-offerings' },
+  { name: 'Our Story', to: 'about' },
+  { name: 'Brands', to: 'collaborations' },
   { name: 'Location', to: 'location' },
   { name: 'Contact', to: 'contact' },
 ]
 
-// Hero Section
-export const HERO = {
-  tagline: 'The Fragrance of Elegance',
-  description: 'Bulk Stitched & Unstitched Ladies\' Wear from Azam Market, Lahore',
-  buttonText: 'Contact Us',
-  buttonLink: 'contact',
-  images: [
-    '/assets/Hero-sec-img-3.webp',
-    '/assets/Hero-sec-img-1.webp',
-    '/assets/Hero-sec-img-4.webp',
-    '/assets/Hero-sec-img-2.webp',
-    '/assets/Hero-sec-img-5.webp',
-  ],
-}
-
-// About Section
-export const ABOUT = {
-  heading: 'About Us <br /> Khushboo By Noor Arts',
-  content: [
-    {
-      paragraph: `Welcome to <strong>Khushboo By Noor Arts</strong>, a family-owned boutique nestled in the vibrant heart of Azam Market, Lahore. For years, we have been dedicated to providing premium bulk supplies of stitched and unstitched ladies' clothing to wholesale buyers and fashion enthusiasts.`,
-    },
-    {
-      paragraph: `Our passion lies in curating high-quality ethnic wear that celebrates the rich heritage of Pakistani fashion. From intricately embroidered lawn suits to elegant organza kurtas, from traditional shalwar kameez to festive collections, we offer an extensive range that caters to every occasion and style.`,
-    },
-    {
-      paragraph: `What sets us apart is our commitment to <strong>affordability without compromising on quality</strong>. We understand the needs of bulk buyers and ensure that every piece reflects the intricate craftsmanship and attention to detail that Pakistani fashion is renowned for.`,
-    },
-
-  ],
-  metrics: [
-    { value: '10000', label: 'Happy Customers', suffix: '+' },
-    { value: '6000', label: 'Products Available', suffix: '+' },
-  ],
-  image: '/assets/about-image.jpeg',
-}
-
-// Bulk Offerings Section
-export const BULK_OFFERINGS = {
-  heading: 'Our Bulk Offerings',
-  description: 'Specializing in high-quality bulk stitched and unstitched ladies\' wear, we provide a diverse range of exquisite designs and premium fabrics for wholesale buyers.',
-  offerings: [
-    {
-      title: 'Stitched Elegance',
-      description: 'Ready-to-wear outfits crafted with precision and intricate designs, perfect for immediate retail.',
-      image: '/assets/bulkofering-stitched.webp',
-    },
-    {
-      title: 'Unstitched Masterpieces',
-      description: 'Premium fabrics and embroidered sets, offering versatility for custom tailoring and bulk purchases.',
-      image: '/assets/Unstiched-bg.webp',
-    },
-    {
-      title: 'Diverse Fabric Range',
-      description: 'A wide selection of high-quality fabrics including lawn, organza, silk, and cotton for all seasons.',
-      image: '/assets/bulkofering-fabric.webp',
-    },
-  ],
-  cta: {
-    text: 'Ready to explore our wholesale options or have a custom inquiry?',
-    buttonText: 'Inquire Now',
-    link: '#contact',
-  },
-}
-
-// Collaborations Section
+// Brand directory
 export const COLLABORATIONS = {
-  heading: 'Our Esteemed Collaborators',
+  heading: 'Our Brand Partners',
   description: 'We proudly partner with leading fashion brands, providing bulk supplies for their exquisite stitched and unstitched collections.',
   brands: [
-    { name: 'Khaadi', description: 'Exclusive bulk supplier for Khaadi designs.', logo: '/assets/brand-logo-1.png' },
-    { name: 'Sana Safinaz', description: 'Bulk orders and premium collections.', logo: '/assets/brand-logo-2.png' },
-    { name: 'Maria B', description: 'Featured designer wear in bulk quantities.', logo: '/assets/brand-logo-3.png' },
-    { name: 'Gul Ahmed', description: 'Authorized distributor for unstitched collections.', logo: '/assets/brand-logo-4.png' },
-    { name: 'Sapphire', description: 'Exclusive wholesale partner.', logo: '/assets/brand-logo-5.png' },
-    { name: 'Limelight', description: 'Bulk supplier for Limelight fashion.', logo: '/assets/brand-logo-6.png' },
-    { name: 'Alkaram Studio', description: 'Premium bulk supplier for Alkaram.', logo: '/assets/brand-logo-7.png' },
-    { name: 'Asim Jofa', description: 'Exclusive bulk orders for Asim Jofa designs.', logo: '/assets/brand-logo-8.png' },
-    { name: 'Nishat Linen', description: 'Wholesale of Nishat Linen fabrics.', logo: '/assets/brand-logo-9.png' },
-    { name: 'Ethnic ', description: 'Bulk supply of Ethnic by Outfitters collections.', logo: '/assets/brand-logo-10.png' },
-    { name: 'BIBA', description: 'Wholesale partner for BIBA apparel.', logo: '/assets/brand-logo-11.png' },
-    { name: 'Libas', description: 'Bulk orders for Libas fashion.', logo: '/assets/brand-logo-12.png' },
-    { name: 'Tawakkal', description: 'Providing bulk supplies from Tawakkal.', logo: '/assets/brand-logo-13.png' },
-    { name: 'Dressline', description: 'Bulk distribution for Dressline collections.', logo: '/assets/brand-logo-14.png' },
-    { name: 'Alif', description: 'Wholesale supplier of Alif apparel.', logo: '/assets/brand-logo-15.png' },
-    { name: 'Fantak', description: 'Bulk fashion from Fantak.', logo: '/assets/brand-logo-16.png' },
-    { name: 'Faria', description: 'Partnered for bulk Faria orders.', logo: '/assets/brand-logo-17.png' },
-    { name: 'Mi Dr Harris', description: 'Bulk supplies from Mi Dr Harris.', logo: '/assets/brand-logo-18.png' },
-    { name: 'Noor Fatima', description: 'Wholesale for Noor Fatima designs.', logo: '/assets/brand-logo-19.png' },
-    { name: 'Ayat', description: 'Bulk fashion solutions from Ayat.', logo: '/assets/brand-logo-20.png' },
-    { name: 'Chasni', description: 'Collaborating for Chasni collections.', logo: '/assets/brand-logo-21.png' },
-    { name: 'Palwasha', description: 'Bulk distribution for Palwasha.', logo: '/assets/brand-logo-22.png' },
-    { name: 'Chawla', description: 'Wholesale partner for Chawla.', logo: '/assets/brand-logo-23.png' },
-    { name: 'Patel', description: 'Bulk orders and supplies from Patel.', logo: '/assets/brand-logo-24.png' },
+    { name: 'Khaadi' },
+    { name: 'Sana Safinaz' },
+    { name: 'Maria B' },
+    { name: 'Gul Ahmed' },
+    { name: 'Sapphire' },
+    { name: 'Limelight' },
+    { name: 'Alkaram Studio' },
+    { name: 'Asim Jofa' },
+    { name: 'Nishat Linen' },
+    { name: 'Ethnic ' },
+    { name: 'BIBA' },
+    { name: 'Libas' },
+    { name: 'Tawakkal' },
+    { name: 'Dressline' },
+    { name: 'Alif' },
+    { name: 'Fantak' },
+    { name: 'Faria' },
+    { name: 'Mi Dr Harris' },
+    { name: 'Noor Fatima' },
+    { name: 'Ayat' },
+    { name: 'Chasni' },
+    { name: 'Palwasha' },
+    { name: 'Chawla' },
+    { name: 'Patel' },
   ],
 }
 
@@ -184,7 +119,7 @@ export const SEO_DATA = {
   description: "Premium bulk stitched & unstitched ladies' wear in Azam Market, Lahore. High-quality embroidered lawn suits, organza kurtas, shalwar kameez, and festive outfits. Wholesale supplier for elegant women's ethnic wear.",
   keywords: "Khushboo By Noor Arts, khushboobynoorarts, khushbooarts, khushboonoorarts, khushboo by noor, noor arts,noorarts, bulk stitched ladies clothes, unstitched ladies clothes Lahore, Azam Market wholesale, Pakistani women's clothing wholesale, embroidered lawn suits, organza kurtas, shalwar kameez, asian boutique, ladies fashion Lahore,tawakkal,dressline,laiba,gulahmed,maria B,sapphire,limelight,fantak,faria,zarameer,lala,noorfatima,gulrukh,alakramstudio,asimjofa,ethnicbyoutfitters,Arhamnoor,noormuhammad,arhamsheikh",
   url: 'https://khushboobynoorarts.vercel.app/',
-  image: 'https://khushboobynoorarts.com/og-image.jpg',
+  image: 'https://khushboobynoorarts.vercel.app/assets/campaign.jpg',
   geo: {
     region: 'PK-PB',
     placename: 'Lahore',

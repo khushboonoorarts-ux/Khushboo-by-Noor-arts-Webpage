@@ -1,56 +1,50 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { Flower } from './Header'
 
-const LoadingScreen = () => {
-  return (
-    <div className="fixed inset-0 bg-ivory dark:bg-slate-900 flex items-center justify-center z-[100]">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="text-center"
-      >
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="relative"
-        >
-          <h1 className="text-6xl md:text-8xl font-serif text-slate-800 dark:text-white mb-2 tracking-tighter">
-            Khushboo
-          </h1>
-          <p className="text-sm uppercase tracking-[0.5em] text-magenta dark:text-gold font-medium ml-2">
-            By Noor Arts
-          </p>
-
-          {/* Animated Line */}
-          <motion.div
-            className="absolute -bottom-4 left-0 h-[1px] bg-gradient-to-r from-transparent via-magenta dark:via-gold to-transparent"
-            initial={{ width: 0, left: "50%" }}
-            animate={{ width: "100%", left: "0%" }}
-            transition={{ duration: 1.5, delay: 0.5 }}
-          />
-        </motion.div>
-
-        <div className="mt-16 flex justify-center gap-3">
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              className="w-1.5 h-1.5 bg-slate-400 dark:bg-slate-600 rounded-full"
-              animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.3, 1, 0.3]
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                delay: i * 0.2
-              }}
-            />
-          ))}
-        </div>
-      </motion.div>
-    </div>
+export default function LoadingScreen() {
+  const [opening,setOpening] = useState(false)
+  const [visible,setVisible] = useState(() =>
+    (!location.hash || location.hash === '#hero') &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
-}
 
-export default LoadingScreen
+  useEffect(()=>{
+    if (!visible) return
+    // Keep the opening scene aligned with the hero on browser reload.
+    const previous = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    const showHero = () => window.scrollTo({top:0,behavior:'instant'})
+    showHero()
+    window.addEventListener('pageshow',showHero)
+    const skip = () => setVisible(false)
+    const onKey = e => {
+      if (['Escape','Tab','PageDown','ArrowDown',' '].includes(e.key)) skip()
+    }
+    const part = window.setTimeout(()=>setOpening(true),1300)
+    const timer = window.setTimeout(skip,2550)
+    window.addEventListener('keydown',onKey)
+    window.addEventListener('wheel',skip,{passive:true})
+    window.addEventListener('touchmove',skip,{passive:true})
+    return ()=>{
+      window.removeEventListener('pageshow',showHero)
+      history.scrollRestoration = previous
+      clearTimeout(part)
+      clearTimeout(timer)
+      window.removeEventListener('keydown',onKey)
+      window.removeEventListener('wheel',skip)
+      window.removeEventListener('touchmove',skip)
+    }
+  },[visible])
+
+  if (!visible) return null
+  return <div className={opening?'premiere opening':'premiere'} onClick={()=>setVisible(false)}>
+    <div className="drape left-panel"/>
+    <div className="drape right-panel"/>
+    <div className="signature" aria-hidden="true">
+      <div className="seal"><Flower/></div>
+      <strong>Khushboo</strong>
+      <div>By Noor Arts</div>
+    </div>
+    <button type="button">Skip intro <span>→</span></button>
+  </div>
+}

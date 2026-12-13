@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
 import Header from './components/Header'
+import LoadingScreen from './components/LoadingScreen'
 import Hero from './components/Hero'
 import BulkOfferings from './components/BulkOfferings'
 import About from './components/About'
@@ -8,21 +9,23 @@ import Collaborations from './components/Collaborations'
 import Location from './components/Location'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import LoadingScreen from './components/LoadingScreen'
 import SEO from './components/SEO'
-import FloatingWhatsApp from './components/FloatingWhatsApp'
 import LegalModal from './components/LegalModal'
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true)
   const [darkMode, setDarkMode] = useState(false)
   const [legalModal, setLegalModal] = useState({ open: false, type: null })
 
   useEffect(() => {
-    // Simulate loading time
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 2000)
+
+    const observer = new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('revealed')
+        observer.unobserve(entry.target)
+      }
+    },{rootMargin:'0px 0px -5% 0px'})
+    document.querySelectorAll('[data-rise]').forEach(el=>observer.observe(el))
 
     // Check for saved theme preference
     const savedTheme = localStorage.getItem('darkMode')
@@ -31,7 +34,7 @@ function App() {
       document.documentElement.classList.add('dark')
     }
 
-    return () => clearTimeout(timer)
+    return ()=>observer.disconnect()
   }, [])
 
   const toggleDarkMode = () => {
@@ -45,15 +48,12 @@ function App() {
     }
   }
 
-  if (isLoading) {
-    return <LoadingScreen />
-  }
-
   return (
     <HelmetProvider>
       <SEO />
       <div className="relative min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-500">
-        <div className="mesh-gradient" />
+
+        <LoadingScreen />
         <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
         <main className="relative z-10">
           <Hero />
@@ -67,7 +67,6 @@ function App() {
           onOpenPrivacy={() => setLegalModal({ open: true, type: 'privacy' })}
           onOpenTerms={() => setLegalModal({ open: true, type: 'terms' })}
         />
-        <FloatingWhatsApp darkMode={darkMode} />
         <LegalModal
           isOpen={legalModal.open}
           type={legalModal.type}
