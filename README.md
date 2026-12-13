@@ -7,7 +7,7 @@ A modern, elegant single-page React application for **Khushboo By Noor Arts**, a
 - **Modern Design**: Elegant, feminine luxury aesthetic with glassmorphism effects and smooth animations
 - **Fully Responsive**: Mobile-first design optimized for all devices
 - **Dark Mode**: Toggle between light and dark themes for better user experience
-- **Smooth Scrolling**: Seamless navigation between sections using react-scroll
+- **Smooth Scrolling**: Seamless navigation between sections using native anchor links and CSS
 - **SEO Optimized**: Complete meta tags, Schema.org markup, and Open Graph tags for better search visibility
 - **Performance**: Lazy-loaded images and optimized for fast loading on Pakistani networks
 - **Interactive Elements**: Hover effects, micro-animations, and engaging user interactions
@@ -156,13 +156,7 @@ await emailjs.send(
 
 ### Color Scheme
 
-The color palette is defined in `tailwind.config.js`. You can customize:
-
-- `blush-pink`: #F5E1E9
-- `ivory`: #FFFFF0
-- `magenta`: #D81B60
-- `emerald`: #006400
-- `gold`: #C9A96E
+Edit the shared palette in `src/index.css` and the modal utilities in `tailwind.config.js`.
 
 ## 📱 Deployment
 
@@ -273,8 +267,6 @@ KhushbuuWebsite/
 - **Vite** - Build tool and dev server
 - **Tailwind CSS** - Utility-first CSS framework
 - **Framer Motion** - Animation library
-- **React Scroll** - Smooth scrolling navigation
-- **React Slick** - Carousel/slider component
 - **React Helmet Async** - SEO meta tags management
 - **EmailJS** - Contact form email service
 - **React Icons** - Icon library

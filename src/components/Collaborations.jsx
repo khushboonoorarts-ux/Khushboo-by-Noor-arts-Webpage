@@ -8,11 +8,7 @@ export default function Collaborations(){
   const [query,setQuery] = useState('')
   const [all,setAll] = useState(false)
   useEffect(() => observeReveals(grid.current.children), [query,all])
-  const brands = COLLABORATIONS.brands.map(({name},i)=>({
-    name:name.trim(),
-    logo:[16,18].includes(i+1) ? null : '/assets/brand-logo-'+(i+1)+'.png'
-  }))
-  const matches = brands.filter(({name})=>name.toLowerCase().includes(query.trim().toLowerCase()))
+  const matches = COLLABORATIONS.brands.filter(({name})=>name.toLowerCase().includes(query.trim().toLowerCase()))
   return <section id="collaborations">
     <div className="directory" data-rise>
       <div><div className="kicker">Our selection</div>

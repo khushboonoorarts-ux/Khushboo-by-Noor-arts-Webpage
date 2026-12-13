@@ -1,7 +1,5 @@
 // Business Information
 export const BUSINESS_NAME = 'Khushboo By Noor Arts'
-export const TAGLINE = 'The Fragrance of Elegance'
-export const BUSINESS_DESCRIPTION = 'Bulk Stitched & Unstitched Ladies\' Wear from Azam Market, Lahore'
 
 // Contact Information
 export const CONTACT = {
@@ -13,13 +11,9 @@ export const CONTACT = {
     street: 'Chuna Mandi chowk',
     city: 'Azam Market Lahore',
     province: 'Punjab',
-    country: 'Pakistan',
-    full: 'Shop 6 A, Chuna Mandi chowk, Azam Market Lahore, Punjab, Pakistan',
-    directions: 'Near Ichhra Bazaar, accessible from Mall Road',
   },
   hours: {
     daily: '11:00 AM - 8:00 PM',
-    description: 'Open all week including weekends',
   },
   coordinates: {
     lat: 31.585597405768794,
@@ -47,54 +41,42 @@ export const NAV_ITEMS = [
 
 // Brand directory
 export const COLLABORATIONS = {
-  heading: 'Our Brand Partners',
-  description: 'We proudly partner with leading fashion brands, providing bulk supplies for their exquisite stitched and unstitched collections.',
   brands: [
-    { name: 'Khaadi' },
-    { name: 'Sana Safinaz' },
-    { name: 'Maria B' },
-    { name: 'Gul Ahmed' },
-    { name: 'Sapphire' },
-    { name: 'Limelight' },
-    { name: 'Alkaram Studio' },
-    { name: 'Asim Jofa' },
-    { name: 'Nishat Linen' },
-    { name: 'Ethnic ' },
-    { name: 'BIBA' },
-    { name: 'Libas' },
-    { name: 'Tawakkal' },
-    { name: 'Dressline' },
-    { name: 'Alif' },
+    { name: 'Khaadi', logo: '/assets/brand-logo-1.png' },
+    { name: 'Sana Safinaz', logo: '/assets/brand-logo-2.png' },
+    { name: 'Maria B', logo: '/assets/brand-logo-3.png' },
+    { name: 'Gul Ahmed', logo: '/assets/brand-logo-4.png' },
+    { name: 'Sapphire', logo: '/assets/brand-logo-5.png' },
+    { name: 'Limelight', logo: '/assets/brand-logo-6.png' },
+    { name: 'Alkaram Studio', logo: '/assets/brand-logo-7.png' },
+    { name: 'Asim Jofa', logo: '/assets/brand-logo-8.png' },
+    { name: 'Nishat Linen', logo: '/assets/brand-logo-9.png' },
+    { name: 'Ethnic', logo: '/assets/brand-logo-10.png' },
+    { name: 'BIBA', logo: '/assets/brand-logo-11.png' },
+    { name: 'Libas', logo: '/assets/brand-logo-12.png' },
+    { name: 'Tawakkal', logo: '/assets/brand-logo-13.png' },
+    { name: 'Dressline', logo: '/assets/brand-logo-14.png' },
+    { name: 'Alif', logo: '/assets/brand-logo-15.png' },
     { name: 'Fantak' },
-    { name: 'Faria' },
+    { name: 'Faria', logo: '/assets/brand-logo-17.png' },
     { name: 'Mi Dr Harris' },
-    { name: 'Noor Fatima' },
-    { name: 'Ayat' },
-    { name: 'Chasni' },
-    { name: 'Palwasha' },
-    { name: 'Chawla' },
-    { name: 'Patel' },
+    { name: 'Noor Fatima', logo: '/assets/brand-logo-19.png' },
+    { name: 'Ayat', logo: '/assets/brand-logo-20.png' },
+    { name: 'Chasni', logo: '/assets/brand-logo-21.png' },
+    { name: 'Palwasha', logo: '/assets/brand-logo-22.png' },
+    { name: 'Chawla', logo: '/assets/brand-logo-23.png' },
+    { name: 'Patel', logo: '/assets/brand-logo-24.png' },
   ],
 }
 
 // Location Section
 export const LOCATION = {
-  heading: 'Visit Our Store',
-  description: 'Located in the heart of Azam Market, Lahore - easily accessible and welcoming',
   mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d270.5529117894514!2d74.31988242991066!3d31.585737488370466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39191b66f76c33ab%3A0xf0ac94e11b6a4670!2sKhushboo%20by%20Noor%20arts!5e0!3m2!1sen!2s!4v1768037805682!5m2!1sen!2s',
   directionsLink: `https://www.google.com/maps/dir/?api=1&destination=${CONTACT.coordinates.lat},${CONTACT.coordinates.lng}`,
-  parkingInfo: 'Street parking available near Azam Market\nEasily accessible via Mall Road\nPublic transport: Multiple bus routes available',
 }
 
 // Contact Section
 export const CONTACT_SECTION = {
-  heading: 'Get In Touch',
-  description: 'Have questions about our bulk collections? We\'d love to hear from you!',
-  formLabels: {
-    name: 'Name',
-    email: 'Email',
-    message: 'Message',
-  },
   formMessages: {
     success: 'Thank you! Your message has been sent successfully.',
     error: 'There was an error sending your message. Please try again or contact us directly.',
@@ -105,11 +87,6 @@ export const CONTACT_SECTION = {
 
 // Footer
 export const FOOTER = {
-  tagline: 'The Fragrance of Elegance – Bulk Stitched & Unstitched Ladies\' Wear from Azam Market, Lahore',
-  links: {
-    privacy: '/privacy-policy',
-    terms: '/terms',
-  },
   copyright: (year) => `© ${year} ${BUSINESS_NAME}. All rights reserved.`,
 }
 

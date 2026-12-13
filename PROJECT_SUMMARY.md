@@ -26,8 +26,6 @@ A complete, production-ready single-page React application for Khushboo By Noor 
 - Vite 5.0.8 (build tool)
 - Tailwind CSS 3.4.0
 - Framer Motion (animations)
-- React Scroll (smooth navigation)
-- React Slick (carousel)
 - React Helmet Async (SEO)
 - EmailJS (contact form)
 - React Icons
@@ -67,15 +65,13 @@ KhushbuuWebsite/
 ## 🎨 Design Features
 
 ### Color Palette
-- Blush Pink: #F5E1E9
-- Ivory: #FFFFF0
-- Magenta: #D81B60 (CTAs)
-- Emerald: #006400 (highlights)
-- Gold: #C9A96E (luxury accents)
+- Ivory: #FFFAF2
+- Wine: #801F3D
+- Brass: #B48747
 
 ### Typography
-- Headings: Playfair Display (elegant serif)
-- Body: Poppins (clean sans-serif)
+- Headings: Cormorant Garamond
+- Body: DM Sans
 
 ### Design Trends
 - Glassmorphism effects

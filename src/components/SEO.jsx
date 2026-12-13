@@ -2,14 +2,14 @@ import { Helmet } from 'react-helmet-async'
 import { SEO_DATA, BUSINESS_NAME, CONTACT, SOCIAL_LINKS } from '../constants'
 
 const SEO = () => {
-  const { description, keywords, url, image } = SEO_DATA
+  const { title, description, keywords, url, image } = SEO_DATA
   const businessName = BUSINESS_NAME
 
   return (
     <Helmet>
       {/* Primary Meta Tags */}
-      <title>{businessName} | Bulk Ladies' Clothes in Azam Market Lahore</title>
-      <meta name="title" content={`${businessName} | Bulk Ladies' Clothes in Azam Market Lahore`} />
+      <title>{title}</title>
+      <meta name="title" content={title} />
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content={businessName} />
@@ -23,7 +23,7 @@ const SEO = () => {
       {/* Open Graph / Facebook */}
       <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
-      <meta property="og:title" content={`${businessName} | Bulk Ladies' Clothes in Azam Market Lahore`} />
+      <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
       <meta property="og:locale" content="en_US" />
@@ -32,7 +32,7 @@ const SEO = () => {
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />
       <meta property="twitter:url" content={url} />
-      <meta property="twitter:title" content={`${businessName} | Bulk Ladies' Clothes in Azam Market Lahore`} />
+      <meta property="twitter:title" content={title} />
       <meta property="twitter:description" content={description} />
       <meta property="twitter:image" content={image} />
 
