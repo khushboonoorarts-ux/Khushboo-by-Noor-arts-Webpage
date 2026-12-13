@@ -86,20 +86,13 @@ h6 {
 }
 
 /* Storefront */
-:root { --ink:#34251e; --accent:#782238; --bar:82px }
+:root { --ink:#34251e; --accent:#782238; --bar:94px }
 .dark { --ink:#fcf3e6; --accent:#efb699; --ivory:#191617 }
 html { scroll-padding-top:var(--bar) }
 body,.dark body { background:var(--ivory) }
-.mast,.identity,.mast nav,.wine,.actions,.paging,.kicker,.ornament,.ranges h3 {display:flex;align-items:center}
-.mast {position:sticky;top:0;z-index:45;height:var(--bar);padding:0 5%;background:var(--ivory);color:var(--ink);gap:20px;border-bottom:1px solid #99664426}
-.identity {gap:10px;color:var(--accent);font:500 35px/1 var(--display);letter-spacing:-1.4px}
-.identity svg {width:45px}
-.identity small {display:block;text-align:center;font:600 9px var(--body);letter-spacing:3px;text-transform:uppercase;margin-top:6px}
-.mast nav {margin:auto;gap:clamp(18px,2.5vw,52px);font-size:14px}
-.mast nav a {padding:7px 0;border-bottom:1px solid transparent}
-.mast nav a:is(:hover,[aria-current]),.intro .actions a:last-child {color:var(--accent);border-bottom:1px solid}
-.mast button {font-size:20px;padding:8px}
-.menu {display:none}
+.wine,.actions,.paging,.kicker,.ornament,.ranges h3 {display:flex;align-items:center}
+.intro .actions a:last-child {color:var(--accent);border-bottom:1px solid}
+
 .wine {background:#782238;color:white;gap:10px;padding:12px 21px;border-radius:5px;font-size:14px;font-weight:500;transition:background .2s}
 .wine:hover {background:#531329}
 .wine svg {font-size:20px}
@@ -137,20 +130,12 @@ body,.dark body { background:var(--ivory) }
 #about,#location {background:#ae82490c}
 .section-title:after {height:1px;width:80px}
 @media(max-width:1050px){
-  .mast nav {display:none}
-  .mast nav.expanded {display:grid;position:absolute;top:100%;left:0;width:100%;background:var(--ivory);padding:24px 6%;gap:10px;box-shadow:0 20px 24px #3212}
-  .identity {margin-right:auto}
-  .menu {display:block}
+
   #hero {padding:0 5%}
 }
 @media(max-width:760px){
   :root {--bar:68px}
-  .mast {gap:6px;padding:0 4%}
-  .identity {font-size:27px;gap:5px}
-  .identity svg {width:32px}
-  .identity small {font-size:7px;letter-spacing:2px}
-  .mast .wine {padding:9px}
-  .mast .wine span {display:none}
+
   #hero {height:auto;padding:clamp(255px,65vw,390px) 6% 28px;display:block;background:#fff1df}
   .campaign {height:clamp(325px,82vw,475px);object-position:78% top}
   #hero:after {height:clamp(325px,82vw,475px);background:linear-gradient(transparent 52%,#fff1dfed 84%,#fff1df)}
@@ -276,7 +261,7 @@ footer a:hover,footer button:hover {color:var(--accent)}
   @keyframes unfold {from{transform:translateY(112%)}}
   @keyframes settle {from{transform:scale(1.065)}}
   @keyframes draw {from{stroke-dashoffset:110}}
-  .mast .identity svg {stroke-dasharray:110;animation:draw 1.5s ease-out}
+  .primary-nav .identity svg {stroke-dasharray:110;animation:draw 1.5s ease-out}
   #hero {animation:lift .65s ease-out}
   .campaign:first-child {animation:settle 2s cubic-bezier(.2,.65,.22,1)}
   .intro h1 b,.intro h1 em {animation:unfold 1s cubic-bezier(.18,.78,.2,1) .12s backwards}
@@ -400,8 +385,7 @@ footer:before {content:'';position:absolute;bottom:100%;width:100%;height:56px;b
 
 /* Detail motion follows each section into view without delaying interaction. */
 .foot-address {font:500 italic 25px/1.2 var(--display);color:var(--accent)}
-.mast nav a,.footline nav a {font-weight:500}
-.mast nav a {transition:color .25s,border-color .25s}
+.footline nav a {font-weight:500}
 .intro h1 b,.intro h1 em {font-weight:500}
 .intro h1 span {padding-right:.15em}
 .ranges h3 {letter-spacing:-.025em}
