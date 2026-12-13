@@ -7,21 +7,21 @@ import './Collections.css'
 
 const collections = [
   {
-    image: 'sage', label: 'Stitched', title: 'Stitched Wear',
+    image: 'sage', title: 'Stitched Wear',
     alt: 'Sage embroidered suit with a sheer dupatta',
     description: 'Ready-to-wear kurtas and suits, from everyday lawn to festive embroidery.',
     options: ['Kurtas', 'Lawn suits', 'Festive wear'],
     details: 'available sizes, colours and size packs',
   },
   {
-    image: 'rose', label: 'Unstitched', title: 'Unstitched Suits',
+    image: 'rose', title: 'Unstitched Suits',
     alt: 'Folded rose pink embroidered suit fabric',
     description: 'Matching panels, trousers and dupattas for a tailored fit.',
     options: ['Printed suits', 'Embroidered suits', 'Three-piece sets'],
     details: 'fabric lengths and what each set includes',
   },
   {
-    image: 'silk', label: 'Fabrics', title: 'Fabrics',
+    image: 'silk', title: 'Fabrics',
     alt: 'Garnet silk with a woven gold border',
     description: 'Light cotton and lawn for summer, sheer organza and silk for occasion wear.',
     options: ['Cotton', 'Lawn', 'Organza', 'Silk'],
@@ -36,45 +36,20 @@ function inquiry(collection, option) {
 }
 
 export default function BulkOfferings() {
-  const rail = useRef(null)
   const dialog = useRef(null)
-  const [active, setActive] = useState(0)
   const [preview, setPreview] = useState(null)
   const [option, setOption] = useState('')
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio >= 0.65 && rail.current?.scrollWidth > rail.current?.clientWidth) {
-          setActive(Number(entry.target.dataset.index))
-        }
-      }
-    }, { root: rail.current, threshold: 0.65 })
-    for (const card of rail.current.children) observer.observe(card)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (preview) dialog.current.showModal()
   }, [preview])
 
-  function select(index) {
-    const strip = rail.current
-    strip.scrollTo({left: strip.children[index].offsetLeft - strip.children[0].offsetLeft})
-  }
-
   return <section id="bulk-offerings" aria-labelledby="collections-title">
     <div className="ornament" data-rise><Flower/></div>
     <h2 id="collections-title" data-rise>Our <em>Collections</em></h2>
-    <div className="collection-switch" role="group" aria-label="Browse collections">
-      {collections.map(({label,image},i) =>
-        <button key={image} aria-controls={'range-'+image} aria-pressed={active===i}
-          onClick={()=>select(i)}>{label}</button>
-      )}
-    </div>
-    <div className="lookbook" ref={rail}>
+    <div className="lookbook">
       {collections.map((item,i) =>
-        <article key={item.image} id={'range-'+item.image} data-index={i} data-rise style={{'--delay':i*65+'ms'}}>
+        <article key={item.image} id={'range-'+item.image} data-rise style={{'--delay':i*65+'ms'}}>
           <button className="cover" aria-label={'Preview '+item.title} aria-haspopup="dialog"
             onClick={()=>{setOption('');setPreview(item)}}>
             <img src={'/assets/'+item.image+'.jpg'} alt={item.alt} loading="lazy" decoding="async"/>
@@ -83,7 +58,7 @@ export default function BulkOfferings() {
               <small>0{i+1}</small>{item.title}
             </span>
           </button>
-          <h3 className="sr-only">{item.title}</h3>
+          <h3 className="range-title"><small aria-hidden="true">0{i+1}</small>{item.title}</h3>
           <p>{item.description}</p>
           <a className="range-link" href={inquiry(item)} target="_blank" rel="noreferrer"
             aria-label={'Ask about '+item.title+' on WhatsApp'}>
