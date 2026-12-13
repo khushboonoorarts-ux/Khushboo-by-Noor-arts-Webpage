@@ -9,8 +9,8 @@ export default {
     extend: {
       colors: {
         'blush-pink': '#F5E1E9',
-        'ivory': '#fcf9f3',
-        'magenta': '#782238',
+        'ivory': '#fffaf2',
+        'magenta': '#801f3d',
         'emerald': '#006400',
         'gold': '#C9A96E',
         'dark-bg': '#1a1a1a',

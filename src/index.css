@@ -5,9 +5,12 @@
 :root {
   --display: 'Cormorant Garamond', Georgia, serif;
   --body: 'DM Sans Variable', Arial, sans-serif;
-  --ivory: #fcf9f3;
+  --ivory: #fffaf2;
+  --wine: #801f3d;
+  --wine-deep: #57132b;
+  --brass: #b48747;
   --blush: #F5E1E9;
-  --magenta: #782238;
+  --magenta: var(--wine);
   --gold: #C9A96E;
   --emerald: #006400;
 }
@@ -86,17 +89,28 @@ h6 {
 }
 
 /* Storefront */
-:root { --ink:#34251e; --accent:#782238; --bar:94px }
-.dark { --ink:#fcf3e6; --accent:#efb699; --ivory:#191617 }
+:root { --ink:#352022; --accent:var(--wine); --bar:94px }
+.dark { --ink:#fff4e7; --accent:#f5c99a; --ivory:#21171c }
 html { scroll-padding-top:var(--bar) }
 body,.dark body { background:var(--ivory) }
 .wine,.actions,.paging,.kicker,.ornament,.ranges h3 {display:flex;align-items:center}
 .intro .actions a:last-child {color:var(--accent);border-bottom:1px solid}
 
-.wine {background:#782238;color:white;gap:10px;padding:12px 21px;border-radius:5px;font-size:14px;font-weight:500;transition:background .2s}
-.wine:hover {background:#531329}
+.wine {
+  background:var(--wine);
+  color:#fffaf2;
+  gap:10px;
+  min-height:48px;
+  padding:12px 21px;
+  border-radius:32px;
+  box-shadow:0 4px 12px #60122a15,inset 0 1px #ffffff20;
+  font-size:14px;
+  font-weight:600;
+  transition:background .25s,box-shadow .25s,transform .25s;
+}
+.wine:is(:hover,:focus-visible) {background:var(--wine-deep);box-shadow:0 6px 18px #60122a30;transform:translateY(-2px)}
 .wine svg {font-size:20px}
-#hero {position:relative;isolation:isolate;background:#f6e5cf;color:#34251e;--accent:#782238;padding:0 7%;height:clamp(570px,46vw,850px);display:flex;align-items:center}
+#hero {position:relative;isolation:isolate;background:#f6e5cf;color:#34251e;--accent:var(--wine);padding:0 7%;height:clamp(570px,46vw,850px);display:flex;align-items:center}
 .campaign,#hero:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% top;z-index:-2}
 #hero:after {content:'';background:linear-gradient(90deg,#fff5e6ed,#fff2dfbb 32%,transparent 59%);z-index:-1}
 .intro {padding-bottom:4%}
@@ -107,10 +121,10 @@ body,.dark body { background:var(--ivory) }
 .intro p {text-wrap:balance;font-size:clamp(16px,1.22vw,21px);line-height:1.7;max-width:min(27em,41vw)}
 .actions {gap:32px;margin-top:30px;font-size:14px;font-weight:500}
 .actions .wine {padding:17px 26px;gap:20px}
-.intro .actions a:last-child {padding:4px 0}
+.intro .actions a:last-child {padding:10px 0;font-weight:600}
 .paging {position:absolute;bottom:6%;gap:12px;font:13px var(--body);letter-spacing:1px}
-.paging button {border:1px solid #62433280;padding:11px;border-radius:50%;font-size:17px}
-.paging button:hover {background:#ffffff80}
+.paging button {display:grid;place-items:center;width:44px;height:44px;color:var(--wine-deep);border:1px solid #801f3d55;background:#fffaf248;border-radius:50%;font-size:17px;transition:color .25s,background .25s,transform .25s}
+.paging button:is(:hover,:focus-visible) {background:var(--wine);color:white}
 .paging span {margin-left:12px;font-weight:bold}
 .paging i {width:94px;height:2px;background:#65412740}
 #bulk-offerings {padding:54px 6% 80px;color:var(--ink)}
@@ -143,7 +157,7 @@ body,.dark body { background:var(--ivory) }
   .intro p {max-width:28em;font-size:15px}
   .kicker {font-size:10px;letter-spacing:2px}
   .actions {gap:18px;margin-top:20px;font-size:13px;flex-wrap:wrap}
-  .actions .wine {padding:14px;font-size:13px;gap:10px}
+  .actions .wine {padding:13px 16px;font-size:13px;gap:10px}
   .paging {position:static;margin-top:8px}
   .ranges {grid-template-columns:1fr;gap:38px}
   #bulk-offerings {padding:36px 6%}
@@ -163,7 +177,7 @@ main,footer {color:var(--ink)}
 .intro b,.intro em {display:block;font-weight:500}
 .shade {position:absolute;bottom:6%;right:5%;display:flex;align-items:center;gap:14px;color:white;text-shadow:0 1px 5px #241207;font:italic 24px var(--display)}
 .shade:before {content:'';width:45px;height:1px;background:currentColor}
-.paging i:before {display:block;content:'';width:var(--progress);height:100%;background:#782238;transition:width .6s}
+.paging i:before {display:block;content:'';width:var(--progress);height:100%;background:var(--wine);transition:width .6s}
 main h2, .dark main h2 {font:500 clamp(42px,4.4vw,86px)/1.07 var(--display);letter-spacing:-.05em;color:inherit;margin:18px 0 24px}
 main h2 em {color:var(--accent)}
 .ranges a div {position:relative;border-radius:2px}
@@ -173,13 +187,13 @@ main h2 em {color:var(--accent)}
 .story a:hover svg,.wine:hover svg {transform:translateX(4px)}
 .split {display:grid;grid-template-columns:1fr 1fr;align-items:center}
 .split p,.directory p,.split address {font-size:clamp(15px,1.12vw,19px);line-height:1.85;max-width:45ch;font-style:normal}
-#about,footer {background:#481622;color:#fff3df;--accent:#ebc79a}
+#about,footer {background:#451325;color:#fff3df;--accent:#ebc79a}
 .craft {align-self:stretch;position:relative;min-height:clamp(560px,48vw,840px);overflow:hidden}
 .craft img {position:absolute;width:100%;height:100%;object-fit:cover}
 .story {padding:12% 14%;position:relative;overflow:hidden}
 .story>svg {position:absolute;right:-12%;top:-12%;width:50%;opacity:.08}
 .story p {margin:1em 0;color:#f3dfd5}
-.story a,#collaborations button {display:inline-flex;align-items:center;gap:24px;border-bottom:1px solid;padding:6px 0;color:var(--accent);font-size:14px}
+.story a {display:inline-flex;align-items:center;gap:24px;border-bottom:1px solid;padding:6px 0;color:var(--accent);font-size:14px}
 .story a {margin-top:18px}
 #collaborations,#contact {padding:7% 8%}
 .directory,.directory label,.brands a,.footline,.fine,.footline nav,.footline div,.fine a,.methods a {display:flex;align-items:center}
@@ -191,8 +205,8 @@ main h2 em {color:var(--accent)}
 .brands a {justify-content:space-between;gap:5px;font:clamp(20px,1.8vw,34px) var(--display);padding:24px 0;border-bottom:1px solid #9f785e55}
 .brands a:hover {color:var(--accent)}
 .brands svg {width:18px;color:var(--accent)}
-#collaborations button {margin-top:32px}
-#location {background:#ae824917;grid-template-columns:45% 55%}
+
+#location {background:#bb854c16;grid-template-columns:45% 55%}
 #location>div:first-child {padding:14% 8% 14% 18%}
 #location p,#location address {display:flex;align-items:flex-start;gap:14px}
 #location p {margin-top:16px}
@@ -203,10 +217,10 @@ main h2 em {color:var(--accent)}
 .atlas[data-open="true"]>img {opacity:0}
 .map-toolbar {position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;height:72px;font-size:14px;color:var(--ink)}
 .atlas[data-open="true"] .map-toolbar {background:var(--ivory)}
-.map-toolbar button {display:flex;align-items:center;justify-content:center;gap:9px;min-width:136px;min-height:46px;margin-left:auto;font-weight:600;border-radius:24px;background:#fffaf0;color:#64172c;box-shadow:0 3px 18px #30061045;transition:background .25s,color .25s}
+.map-toolbar button {display:flex;align-items:center;justify-content:center;gap:9px;min-width:136px;min-height:46px;margin-left:auto;font-weight:600;border-radius:24px;background:#fffaf0;color:var(--wine-deep);box-shadow:0 3px 18px #30061045;transition:background .25s,color .25s}
 .map-toolbar button svg {font-size:18px}
-.map-toolbar button:hover,.atlas[data-open="true"] button {background:#64172c;color:white}
-.map-toolbar button:focus-visible {outline:3px solid #fff;box-shadow:0 0 0 6px #64172c}
+.map-toolbar button:hover,.atlas[data-open="true"] button {background:var(--wine-deep);color:white}
+.map-toolbar button:focus-visible {outline:3px solid #fff;box-shadow:0 0 0 6px var(--wine-deep)}
 #store-map {position:absolute;inset:72px 0 0;background:var(--ivory);color:var(--ink)}
 #store-map [role=status] {display:grid;place-items:center;height:100%}
 @media(max-width:420px){
@@ -262,15 +276,15 @@ footer a:hover,footer button:hover {color:var(--accent)}
   @keyframes settle {from{transform:scale(1.065)}}
   @keyframes draw {from{stroke-dashoffset:110}}
   .primary-nav .identity svg {stroke-dasharray:110;animation:draw 1.5s ease-out}
-  #hero {animation:lift .65s ease-out}
-  .campaign:first-child {animation:settle 2s cubic-bezier(.2,.65,.22,1)}
-  .intro h1 b,.intro h1 em {animation:unfold 1s cubic-bezier(.18,.78,.2,1) .12s backwards}
-  .intro h1 em {animation-delay:.24s}
-  .intro .kicker,.intro p,.intro .actions,.paging,.shade {animation:lift .8s ease-out .22s backwards}
-  .intro p {animation-delay:.4s}
-  .intro .actions,.paging {animation-delay:.52s}
-  [data-rise] {transition:opacity .8s var(--delay,0s),transform .95s cubic-bezier(.2,.7,.2,1) var(--delay,0s)}
-  [data-rise]:not(.revealed):not(:focus-within) {opacity:0;transform:translateY(18px)}
+
+
+  #hero.revealed .intro h1 b,#hero.revealed .intro h1 em {animation:unfold 1s cubic-bezier(.18,.78,.2,1) .12s backwards}
+  #hero.revealed .intro h1 em {animation-delay:.24s}
+  #hero.revealed :is(.kicker,.intro p,.actions,.paging),.shade {animation:lift .65s ease-out .1s backwards}
+  #hero.revealed .intro p {animation-delay:.18s}
+  #hero.revealed .intro .actions {animation-delay:.24s}
+  @keyframes arrive {from {opacity:.15;translate:0 16px}}
+  [data-rise].revealed {animation:arrive .68s cubic-bezier(.2,.7,.2,1) var(--delay,0s) backwards}
   .craft.revealed img,.ranges .revealed img {animation:settle 1.35s ease-out}
 }
 @media print { [data-rise] {opacity:1!important;transform:none!important} }
@@ -315,24 +329,35 @@ footer a:hover,footer button:hover {color:var(--accent)}
 .paging i.stopped:before {animation:none}
 .paging button:nth-child(3) {font-size:15px}
 @media(max-width:420px){
-  .paging {gap:8px}
+  .paging {gap:7px}
   .paging span {margin-left:3px}
-  .paging i {width:clamp(40px,16vw,70px)}
+  .paging i {width:clamp(32px,13vw,64px)}
 }
 
 /* Label showcase */
 #collaborations {position:relative;background:linear-gradient(120deg,#ba935311,transparent 55%,#ba935314)}
 .brands {gap:14px}
 .brands a {position:relative;justify-content:center;align-items:center;height:clamp(130px,12vw,208px);padding:22px;background:#fffefb;border:1px solid #a67a492e;color:#51182a;transition:transform .4s,box-shadow .4s,border-color .4s}
-.brands a:hover,.brands a:focus-visible {color:#782238;transform:translateY(-4px);border-color:#b88952;box-shadow:0 16px 36px #54230c12}
+.brands a:hover,.brands a:focus-visible {color:var(--wine);transform:translateY(-4px);border-color:#b88952;box-shadow:0 16px 36px #54230c12}
 .brands img {width:76%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s}
 .brands img:not([hidden])+span {position:absolute;opacity:0;bottom:8%;font:10px var(--body);text-transform:uppercase;letter-spacing:.16em;transition:opacity .3s}
 .brands a:is(:focus-visible,:hover) img {transform:translateY(-9%) scale(.93)}
 .brands a:is(:focus-visible,:hover) img+span {opacity:1}
 .brands svg {position:absolute;right:12px;top:12px;color:#865535}
-#collaborations button {display:flex;margin:32px auto 0}
-#collaborations button:after {content:'+';font:22px var(--display)}
-#collaborations button[aria-expanded=true]:after {content:'−'}
+#collaborations button {
+  display:flex;
+  margin:36px auto 0;
+  padding:0 32px;
+  min-height:50px;
+  align-items:center;
+  border-radius:32px;
+  border:1px solid currentColor;
+  color:var(--accent);
+  font-size:15px;
+  font-weight:600;
+  transition:background .25s,color .25s,transform .25s;
+}
+#collaborations button:is(:hover,:focus-visible) {background:var(--accent);color:var(--ivory);border-color:var(--accent)}
 @media(max-width:760px){
   .brands {gap:8px}
   .brands a {padding:14px;height:116px}
@@ -342,7 +367,7 @@ footer a:hover,footer button:hover {color:var(--accent)}
 
 /* The opaque page moves above a stationary skyline. */
 main {background:var(--ivory);box-shadow:0 16px 40px #16010c55;border-radius:0 0 clamp(22px,3vw,54px) clamp(22px,3vw,54px);overflow:clip}
-footer {position:relative;z-index:1;padding:0;background:#260810}
+footer {position:relative;z-index:1;padding:0;background:#290916}
 footer:before {content:'';position:absolute;bottom:100%;width:100%;height:56px;background:#380916;pointer-events:none}
 .endpaper {display:flex;flex-direction:column;min-height:calc(100svh - var(--bar) - 32px);background:#260810;padding-bottom:max(28px,env(safe-area-inset-bottom))}
 .panorama {flex-grow:1;position:relative;isolation:isolate;height:clamp(360px,38vw,730px);overflow:hidden;background:#500d20}
@@ -398,14 +423,14 @@ footer:before {content:'';position:absolute;bottom:100%;width:100%;height:56px;b
   .revealed .kicker:before,.ornament.revealed:before,.ornament.revealed:after {animation:thread .85s ease-out;transform-origin:left}
   .ornament.revealed:before {transform-origin:right}
   .ornament.revealed svg,.story.revealed>svg {animation:bloom 1.3s ease-out}
-  .craft.revealed,.atlas.revealed,.ranges .revealed div {animation:open-frame 1s cubic-bezier(.22,.68,.2,1) var(--delay,0s) backwards}
-  .revealed :is(h2,h3,address,p,.actions,.methods a,label,button),.brands a.in-view {
+  .craft.revealed,.atlas.revealed,.ranges .revealed div {animation:open-frame .85s cubic-bezier(.22,.68,.2,1) var(--delay,0s) backwards}
+  [data-rise].revealed :is(h2,h3,address,p,.actions,.methods a,label,button),.brands a.revealed {
     animation:detail-in .64s cubic-bezier(.22,.7,.28,1) var(--stagger,65ms) backwards
   }
   .revealed :is(p,label,.methods a):nth-child(2) {--stagger:115ms}
   .revealed :is(p,label,.methods a):nth-child(3) {--stagger:165ms}
-  .revealed :is(.actions,button,p:nth-child(4)) {--stagger:210ms}
-  .revealed :focus-within,.brands a.in-view:focus-visible {animation:none}
+  [data-rise].revealed :is(.actions,button,p:nth-child(4)) {--stagger:210ms}
+  .revealed :focus-visible,.revealed:focus-visible {animation:none}
   @supports (animation-timeline: view()){
     @keyframes skim {to {translate:0 -18px;opacity:.75}}
     .intro {animation:skim linear both;animation-timeline:view();animation-range:exit 0% exit 70%}
@@ -423,4 +448,67 @@ footer:before {content:'';position:absolute;bottom:100%;width:100%;height:56px;b
 }
 @media(max-height:570px),print {
   footer {position:relative}
+}
+
+/* Shared interaction states */
+:where(a,button,input,textarea):focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+button:enabled:active,.wine:active,.chat-link:active {scale:.97}
+button,.wine,.chat-link {touch-action:manipulation}
+.dismiss-legal {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:none;
+  background:var(--ivory);
+  color:var(--accent);
+  border:1px solid #b4874770;
+  border-radius:50%;
+  font-size:26px;
+  line-height:1;
+  transition:background .25s,color .25s;
+}
+.dismiss-legal:hover {color:var(--ivory);background:var(--accent)}
+.story a,.intro .actions a:last-child,.ranges span {
+  width:fit-content;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  border:0;
+  text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) left bottom 6px / 100% 1px no-repeat;
+  transition:background-size .35s;
+  font-weight:600;
+}
+.story a:hover,.intro .actions a:last-child:hover,.ranges a:hover span {background-size:45% 1px}
+.methods a {min-height:44px;transition:color .25s}
+.methods {gap:8px}
+.methods a:hover {color:var(--accent)}
+.methods svg {transition:transform .25s}
+.methods a:hover svg {transform:scale(1.12)}
+.fine :is(a,button) {min-height:44px;font-weight:500;transition:color .25s}
+.fine a svg,#contact button span {transition:transform .3s}
+.fine a:hover svg {transform:translateY(-3px)}
+#contact button:hover span {transform:translateX(4px)}
+#location .wine:hover svg {transform:translate(3px,-3px)}
+#contact button:disabled {cursor:wait;transform:none}
+.dark :is(#location,#contact) .wine,.dark .nav-side .chat-link {
+  background:#f5c99a;
+  color:#451325;
+}
+.dark :is(#location,#contact) .wine:hover,.dark .nav-side .chat-link:hover {background:#ffe5c9}
+.dark input::placeholder {color:#c5ada6}
+.footer-edge {position:absolute;bottom:0;left:0;width:1px;height:1px;pointer-events:none}
+@media(prefers-reduced-motion:no-preference) {
+  main:has(.footer-edge.revealed) + footer :is(.fine,.footline) {animation:detail-in .7s ease-out backwards}
+  main:has(.footer-edge.revealed) + footer .night-title svg {animation:bloom 1.3s ease-out}
+  .brands:has(.revealed) + button {animation:detail-in .55s ease-out}
+  .atlas.revealed .map-toolbar {animation:detail-in .55s ease-out .1s backwards}
+}
+@media(max-width:360px) {
+  .intro .actions {gap:12px}
+  .intro .actions .wine {padding:12px;gap:6px}
 }

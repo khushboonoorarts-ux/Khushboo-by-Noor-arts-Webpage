@@ -40,7 +40,7 @@
   bottom:3px;
   width:6px;
   height:6px;
-  background:#ae803c;
+  background:var(--brass);
   transform:translateX(-50%) rotate(45deg) scale(0);
   transition:transform .35s cubic-bezier(.2,.8,.3,1.45);
 }
@@ -79,8 +79,8 @@
 .mast button {font-size:19px}
 .mast .theme-switch {border:1px solid #ac814e66}
 .mast button:hover {background:#bb945c21;color:var(--accent)}
-.chat-link {background:#782238;color:white;font-size:22px}
-.chat-link:hover {background:#591429;transform:translateY(-2px)}
+.chat-link {background:var(--wine);color:white;font-size:22px}
+.chat-link:hover {background:var(--wine-deep);transform:translateY(-2px)}
 .nav-side .chat-link span,.mast .menu-trigger {display:none}
 .mast :is(button,a):focus-visible {outline:2px solid var(--accent);outline-offset:4px}
 @media(min-width:1280px) {
@@ -142,7 +142,7 @@ html:has(#mobile-menu[open]) {overflow:hidden}
 }
 .menu-sheet nav a[aria-current] {font-style:italic;color:var(--accent)}
 .menu-sheet nav svg {width:21px;color:#a27947}
-.menu-sheet nav [aria-current] svg {width:9px;height:9px;transform:rotate(45deg);background:#ae803c;margin-right:6px}
+.menu-sheet nav [aria-current] svg {width:9px;height:9px;transform:rotate(45deg);background:var(--brass);margin-right:6px}
 .menu-fabric {
   justify-content:space-between;
   gap:12px;

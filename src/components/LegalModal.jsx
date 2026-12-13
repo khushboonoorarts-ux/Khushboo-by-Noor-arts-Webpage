@@ -31,7 +31,7 @@ const LegalModal = ({ isOpen, type, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="text-gray-500 hover:text-magenta dark:hover:text-gold text-xl leading-none"
+                className="dismiss-legal"
                 aria-label="Close"
               >
                 &times;

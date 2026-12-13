@@ -1,3 +1,4 @@
+import { observeReveals } from '../observeReveals'
 import { useState, useEffect, useRef } from 'react'
 import { FiArrowUpRight, FiSearch } from 'react-icons/fi'
 import { COLLABORATIONS, CONTACT } from '../constants'
@@ -6,18 +7,7 @@ export default function Collaborations(){
   const grid = useRef(null)
   const [query,setQuery] = useState('')
   const [all,setAll] = useState(false)
-  useEffect(()=>{
-    const observer = new IntersectionObserver(entries=>{
-      entries.forEach(({target,isIntersecting})=>{
-        if (isIntersecting) {
-          target.classList.add('in-view')
-          observer.unobserve(target)
-        }
-      })
-    })
-    for (const tile of grid.current.children) observer.observe(tile)
-    return ()=>observer.disconnect()
-  },[query,all])
+  useEffect(() => observeReveals(grid.current.children), [query,all])
   const brands = COLLABORATIONS.brands.map(({name},i)=>({
     name:name.trim(),
     logo:[16,18].includes(i+1) ? null : '/assets/brand-logo-'+(i+1)+'.png'
@@ -39,6 +29,6 @@ export default function Collaborations(){
         </a>)}
     </div>
     {!matches.length && <p role="status">No match. <a href="#contact"><u>Ask us about a brand</u></a></p>}
-    {!query && <button aria-controls="brand-list" aria-expanded={all} onClick={()=>setAll(!all)}>{all?'Show fewer brands':'View all '+brands.length+' brands'}</button>}
+    {!query && <button aria-controls="brand-list" aria-expanded={all} onClick={()=>setAll(!all)}>{all?'Show fewer brands':'View all brands'}</button>}
   </section>
 }

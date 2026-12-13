@@ -1,3 +1,4 @@
+import { observeReveals } from './observeReveals'
 import { useState, useEffect } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
 import Header from './components/Header'
@@ -18,14 +19,7 @@ function App() {
 
   useEffect(() => {
 
-    const observer = new IntersectionObserver(entries=>{
-      for(const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('revealed')
-        observer.unobserve(entry.target)
-      }
-    },{rootMargin:'0px 0px -5% 0px'})
-    document.querySelectorAll('[data-rise]').forEach(el=>observer.observe(el))
+    const stopReveals = observeReveals(document.querySelectorAll('[data-rise], #hero, .footer-edge'))
 
     // Check for saved theme preference
     const savedTheme = localStorage.getItem('darkMode')
@@ -34,7 +28,7 @@ function App() {
       document.documentElement.classList.add('dark')
     }
 
-    return ()=>observer.disconnect()
+    return stopReveals
   }, [])
 
   const toggleDarkMode = () => {
@@ -62,6 +56,7 @@ function App() {
           <Collaborations />
           <Location />
           <Contact />
+          <div className="footer-edge" aria-hidden="true" />
         </main>
         <Footer
           onOpenPrivacy={() => setLegalModal({ open: true, type: 'privacy' })}
