@@ -32,17 +32,30 @@ export default function Header({ darkMode, toggleDarkMode }) {
   useEffect(()=>{
     const sections = NAV_ITEMS.map(({to})=>document.getElementById(to))
     const desktop = window.matchMedia('(min-width: 1080px)')
+    // Read layout on resize, not on every scroll event.
+    let offsets = []
+    let previous
     const update = () => {
-      const current = sections.filter(section=>section?.getBoundingClientRect().top <= 150).pop()
-      setActive(current?.id || 'hero')
+      const position = window.scrollY + 150
+      let index = offsets.length - 1
+      while (index > 0 && offsets[index] > position) index--
+      if (index !== previous) {
+        previous = index
+        setActive(NAV_ITEMS[index].to)
+      }
+    }
+    const measure = () => {
+      offsets = sections.map(section=>section.getBoundingClientRect().top + window.scrollY)
+      update()
     }
     const resize = () => {
       if (desktop.matches) menu.current.close()
-      update()
+      measure()
     }
-    const observer = new ResizeObserver(update)
+    const observer = new ResizeObserver(measure)
     sections.forEach(section=>observer.observe(section))
-    update()
+    observer.observe(menu.current.parentElement)
+    measure()
     window.addEventListener('scroll',update,{passive:true})
     desktop.addEventListener('change',resize)
     return ()=>{

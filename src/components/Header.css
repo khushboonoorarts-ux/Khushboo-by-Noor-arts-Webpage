@@ -5,8 +5,7 @@
   z-index: 45;
   color: var(--ink);
   background: var(--ivory);
-  background: color-mix(in srgb, var(--ivory) 94%, transparent);
-  backdrop-filter: blur(18px);
+  box-shadow: 0 3px 16px #42101609;
   border-bottom: 1px solid #ab834944;
   height: var(--bar);
 }

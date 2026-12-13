@@ -19,7 +19,7 @@ function App() {
 
   useEffect(() => {
 
-    const stopReveals = observeReveals(document.querySelectorAll('[data-rise], #hero, .footer-edge'))
+    const stopReveals = observeReveals(document.querySelectorAll('[data-rise], #hero .intro, .footer-edge'))
 
     // Check for saved theme preference
     const savedTheme = localStorage.getItem('darkMode')

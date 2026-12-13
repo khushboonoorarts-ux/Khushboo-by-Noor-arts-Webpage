@@ -14,8 +14,8 @@ export default function BulkOfferings() {
     <h2 data-rise>Our <em>Collections</em></h2>
     <div className="ranges">
       {ranges.map(([image,title,description,alt],i)=>
-        <a data-rise key={title} style={{'--delay':i*90+'ms'}} href={'https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Hello, could you share wholesale prices and availability for '+title+'?')} target="_blank" rel="noreferrer">
-          <div><img src={'/assets/'+image+'.jpg'} alt={alt} loading="lazy"/><small>0{i+1}</small></div>
+        <a data-rise key={title} style={{'--delay':i*65+'ms'}} href={'https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Hello, could you share wholesale prices and availability for '+title+'?')} target="_blank" rel="noreferrer">
+          <div><img src={'/assets/'+image+'.jpg'} alt={alt} loading="lazy" decoding="async"/><small>0{i+1}</small></div>
           <h3>{title}<FiArrowUpRight/></h3>
           <p>{description}</p><span>Inquire on WhatsApp</span>
         </a>)}

@@ -5,7 +5,7 @@ export function observeReveals(elements) {
     for (const {target, isIntersecting} of entries) {
       if (isIntersecting) target.classList.add('revealed')
     }
-  })
+  }, { rootMargin: '12px 0px' })
   const exit = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) target.classList.remove('revealed')
