@@ -93,7 +93,7 @@ h6 {
 html { scroll-padding-top:var(--bar) }
 body,.dark body { background:var(--ivory) }
 .wine,.actions,.paging,.kicker,.ornament {display:flex;align-items:center}
-.intro .actions a:last-child {color:var(--accent);border-bottom:1px solid}
+.intro .actions a:last-child {color:var(--accent)}
 
 .wine {
   background:var(--wine);
@@ -107,7 +107,7 @@ body,.dark body { background:var(--ivory) }
   font-weight:600;
   transition:background-color .3s,transform .4s var(--ease-out);
 }
-.wine:is(:hover,:focus-visible) {background:var(--wine-deep);transform:translateY(-2px)}
+.wine:is(:hover,:focus-visible) {transform:translateY(-2px)}
 .wine svg {font-size:20px}
 #hero {position:relative;isolation:isolate;background:#f6e5cf;color:#34251e;--accent:var(--wine);padding:0 7%;height:clamp(570px,46vw,850px);display:flex;align-items:center}
 .campaign,#hero:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% top;z-index:-2}
@@ -118,9 +118,9 @@ body,.dark body { background:var(--ivory) }
 #hero h1 {font:500 clamp(64px,7vw,132px)/1.01 var(--display);letter-spacing:-.045em;margin:24px 0;color:#342119}
 #hero em {color:var(--accent)}
 .intro p {text-wrap:balance;font-size:clamp(16px,1.22vw,21px);line-height:1.7;max-width:min(27em,41vw)}
-.actions {gap:32px;margin-top:30px;font-size:14px;font-weight:500}
+.actions {gap:16px;margin-top:30px;font-size:14px;font-weight:500}
 .actions .wine {padding:17px 26px;gap:20px}
-.intro .actions a:last-child {padding:10px 0;font-weight:600}
+.intro .actions a:last-child {padding:10px clamp(12px,1.6vw,24px);font-weight:600}
 .intro .wine {position:relative;overflow:hidden;isolation:isolate}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .intro .wine:before {
@@ -137,7 +137,6 @@ body,.dark body { background:var(--ivory) }
 }
 .paging {position:absolute;bottom:6%;gap:12px;font:13px var(--body);letter-spacing:1px}
 .paging button {display:grid;place-items:center;width:44px;height:44px;color:var(--wine-deep);border:1px solid #801f3d55;background:#fffaf248;border-radius:50%;font-size:17px;transition:color .25s,background .25s,transform .25s}
-.paging button:is(:hover,:focus-visible) {background:var(--wine);color:white}
 .paging span {margin-left:12px;font-weight:bold}
 .paging i {width:94px;height:2px;background:#65412740}
 
@@ -228,7 +227,6 @@ main h2 em {color:var(--accent)}
 .atlas[data-open="true"] .map-toolbar {background:var(--ivory)}
 .map-toolbar button {display:flex;align-items:center;justify-content:center;gap:9px;min-width:136px;min-height:46px;margin-left:auto;font-weight:600;border-radius:24px;background:#fffaf0;color:var(--wine-deep);box-shadow:0 3px 18px #30061045;transition:background .25s,color .25s}
 .map-toolbar button svg {font-size:18px}
-.map-toolbar button:hover,.atlas[data-open="true"] button {background:var(--wine-deep);color:white}
 .map-toolbar button:focus-visible {outline:3px solid #fff;box-shadow:0 0 0 6px var(--wine-deep)}
 #store-map {position:absolute;inset:72px 0 0;background:var(--ivory);color:var(--ink)}
 #store-map [role=status] {display:grid;place-items:center;height:100%}
@@ -241,7 +239,7 @@ main h2 em {color:var(--accent)}
 .methods a {gap:14px;overflow-wrap:anywhere}
 .methods svg {color:var(--accent);font-size:20px;flex-shrink:0}
 #contact form {display:grid;gap:24px;font-size:14px}
-#contact input,#contact textarea {display:block;background:transparent;width:100%;font-size:16px;border-bottom:1px solid #aa9078;padding:9px 0;border-radius:0}
+#contact input,#contact textarea {display:block;background:transparent;width:100%;font-size:16px;border:1px solid #aa907855;padding:12px 16px;border-radius:17px;margin-top:7px}
 #contact form button {justify-content:center;gap:20px}
 #contact form button span {font:24px var(--display)}
 #contact button:disabled {opacity:.6}
@@ -339,7 +337,6 @@ footer a:hover,footer button:hover {color:var(--accent)}
   max-width:440px;padding:0 18px;border:1px solid #ac8a5d88;border-radius:32px;
   color:var(--accent);background:var(--ivory)
 }
-.directory label:focus-within {border-color:currentColor;box-shadow:0 0 0 2px var(--accent)}
 .directory input:focus-visible {outline:none}
 .directory input {background:transparent;flex:1;min-width:0;font-size:16px;height:46px;color:var(--ink)}
 .brands {
@@ -389,7 +386,6 @@ footer a:hover,footer button:hover {color:var(--accent)}
   font-weight:600;
   transition:background .25s,color .25s,transform .25s;
 }
-#collaborations button:is(:hover,:focus-visible) {background:var(--accent);color:var(--ivory);border-color:var(--accent)}
 @media(max-width:900px){
   .brands {--cell:50%}
 }
@@ -495,7 +491,6 @@ button,.wine,.chat-link {touch-action:manipulation}
   line-height:1;
   transition:background .25s,color .25s;
 }
-.dismiss-legal:hover {color:var(--ivory);background:var(--accent)}
 .story a,.intro .actions a:last-child {
   width:fit-content;
   min-height:44px;
@@ -503,11 +498,10 @@ button,.wine,.chat-link {touch-action:manipulation}
   align-items:center;
   border:0;
   text-decoration:none;
-  background:linear-gradient(currentColor,currentColor) left bottom 6px / 100% 1px no-repeat;
-  transition:background-size .35s;
+  border-radius:32px;
   font-weight:600;
 }
-.story a:hover,.intro .actions a:last-child:hover {background-size:45% 1px}
+.story a {padding:12px 22px}
 .methods a {min-height:44px;transition:color .25s}
 .methods {gap:8px}
 .methods a:hover {color:var(--accent)}
@@ -519,11 +513,6 @@ button,.wine,.chat-link {touch-action:manipulation}
 #contact button:hover span {transform:translateX(4px)}
 #location .wine:hover svg {transform:translate(3px,-3px)}
 #contact button:disabled {cursor:wait;transform:none}
-.dark :is(#location,#contact) .wine,.dark .nav-side .chat-link {
-  background:#f5c99a;
-  color:#451325;
-}
-.dark :is(#location,#contact) .wine:hover,.dark .nav-side .chat-link:hover {background:#ffe5c9}
 .dark input::placeholder {color:#c5ada6}
 .footer-edge {position:absolute;bottom:0;left:0;width:1px;height:1px;pointer-events:none}
 @media(prefers-reduced-motion:no-preference) {
@@ -532,6 +521,92 @@ button,.wine,.chat-link {touch-action:manipulation}
   .brands:has(.revealed) + button {animation:detail-in .55s ease-out}
 }
 @media(max-width:360px) {
-  .intro .actions {gap:12px}
-  .intro .actions .wine {padding:12px;gap:6px}
+  .intro .actions {font-size:12px}
+  .intro .actions a:last-child {padding-inline:9px}
+  .intro .actions .wine {padding:12px 10px;gap:6px;font-size:12px}
+}
+
+/* Shared glass controls. Only controls above artwork need a live blur. */
+:root {
+  --glass-edge:inset 0 1.5px 1px #ffffffbd,inset 1px 0 2px #ffffff52,
+    inset 0 -2px 4px #51152a10,0 0 0 1px #703c281c,0 4px 14px #4713240e;
+  --glass-clear:linear-gradient(140deg,#ffffffa8,#fff8ec52 56%,#fffdfa88);
+  --glass-wine:linear-gradient(165deg,#b34463 0%,#912844 36%,#761733 72%,#64102c);
+  --glass-night:linear-gradient(145deg,#ffffff20,#ffffff09 60%,#ffdebb15);
+  --glass-rim:inset 0 1.5px 1px #ffffff70,inset 1px 0 2px #ffffff2e,
+    inset 0 -2px 4px #28000e29,0 0 0 1px #ffdfbc30,0 5px 13px #31031519;
+}
+.dark {--glass-clear:var(--glass-night);--glass-edge:var(--glass-rim)}
+.wine,.primary-nav .chat-link,.preview-copy fieldset button[aria-pressed=true],
+.atlas[data-open="true"] .map-toolbar button {
+  background:var(--glass-wine);
+  box-shadow:var(--glass-rim),0 6px 15px #68122e24;
+  color:#fffaf2;
+  border-color:transparent;
+}
+.dark :is(#location,#contact) .wine,.dark .nav-side .chat-link,
+.dark .preview-copy fieldset button[aria-pressed=true] {
+  background:linear-gradient(160deg,#fff4db,#f5c99a 65%,#e5ad76);
+  color:#451325;
+}
+#collaborations button,.directory label,.range-link,.dismiss-legal,
+.preview-copy fieldset button[aria-pressed=false],#contact :is(input,textarea) {
+  background:var(--glass-clear);
+  box-shadow:var(--glass-edge);
+  border-color:transparent;
+}
+#contact :is(input,textarea):focus,.directory label:focus-within {
+  outline:none;box-shadow:var(--glass-edge),0 0 0 2px var(--accent);
+}
+.directory input::placeholder {color:var(--ink);opacity:.7}
+#hero .actions a:last-child,.paging button,.enlarge,.preview-close,.map-toolbar button {
+  background:linear-gradient(145deg,#fffc,#fff5e794 65%,#fff9);
+  color:var(--wine-deep);
+  border-color:transparent;
+  box-shadow:inset 0 1.5px 1px #fffe,inset 0 -2px 3px #8e482513,
+    0 0 0 1px #703c2826,0 4px 12px #53122814;
+  -webkit-backdrop-filter:blur(12px) saturate(145%);
+  backdrop-filter:blur(12px) saturate(145%);
+}
+.intro .actions {align-items:stretch}
+#hero .actions a:last-child {min-height:48px}
+.range-link {border:0;border-radius:32px;padding:13px 18px;min-height:46px}
+.story a,.footline div a,.fine a,.premiere button {
+  background:var(--glass-night);box-shadow:var(--glass-rim);border:0;
+}
+.premiere button,.fine a {border-radius:32px;padding-inline:16px}
+.footline div a {display:grid;place-items:center;width:44px;height:44px}
+@media(max-width:760px) {
+  .range-link {padding:9px 8px;justify-content:center;gap:5px;font-size:clamp(11px,3.1vw,14px)}
+  .range-link svg {font-size:16px}
+  .intro .actions {gap:10px}
+  .fine {gap:14px}
+}
+@media(max-width:360px) {
+  .intro .actions {gap:7px}
+  .fine a {padding-inline:11px}
+}
+@media(hover:hover) {
+  :is(.wine,.primary-nav .chat-link,.story a,.range-link,.fine a,.footline div a):hover {
+    filter:brightness(1.09);
+  }
+  .paging button:hover,.cover:hover .enlarge,.preview-close:hover,.map-toolbar button:hover,
+  #collaborations button:hover,.dismiss-legal:hover {
+    background:var(--glass-wine);color:white;box-shadow:var(--glass-rim);
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :is(.wine,.range-link,.story a,.intro .actions a:last-child,.paging button,
+    .preview-copy fieldset button,.map-toolbar button,.fine a,.footline div a,#collaborations button) {
+    transition:translate .32s var(--ease-out),scale .18s ease,filter .3s,color .25s,box-shadow .3s,transform .3s;
+  }
+  @media(hover:hover) {
+    :is(.range-link,.story a,.intro .actions a:last-child,.paging button,.map-toolbar button,.fine a,.footline div a,#collaborations button):hover {translate:0 -2px}
+  }
+  :is(.range-link,.story a,.intro .actions a:last-child,.fine a,.footline div a):active {scale:.97}
+}
+@media(prefers-reduced-transparency:reduce) {
+  #hero .actions a:last-child,.paging button,.enlarge,.preview-close,.atlas[data-open="false"] .map-toolbar button {
+    background:#fffaf2;color:var(--wine-deep);backdrop-filter:none;
+  }
 }
