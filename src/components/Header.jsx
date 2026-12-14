@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { FiArrowUpRight, FiMoon, FiSun, FiX } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import { CONTACT, NAV_ITEMS } from '../constants'
@@ -8,6 +8,49 @@ export function Flower() {
   return <svg viewBox="-25 -25 50 50" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
     {Array.from({length:8}, (_,i) => <path key={i} transform={'rotate('+i*45+')'} d="M0 -4 Q-11 -14 0 -24 Q11 -14 0 -4 L0 -17"/>)}
     <circle r="3"/>
+  </svg>
+}
+
+// Encode the inward normal of the rounded rim in the red and green channels.
+// The map depends only on geometry, so scrolling never regenerates it.
+function GlassLens() {
+  const map = useRef(null)
+  useEffect(() => {
+    if (!CSS.supports('backdrop-filter', 'url(#nav-lens)')) return
+    const image = map.current
+    const observer = new ResizeObserver(([entry]) => {
+      const w = Math.round(entry.contentRect.width)
+      const h = Math.round(entry.contentRect.height)
+      if (!w || !h) return
+      const canvas = document.createElement('canvas')
+      canvas.width = w
+      canvas.height = h
+      const ctx = canvas.getContext('2d')
+      const pixels = ctx.createImageData(w, h)
+      const r = h / 2
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const dx = x - Math.min(w - r, Math.max(r, x))
+          const dy = y - r
+          const distance = Math.hypot(dx, dy)
+          const bend = 127 * Math.max(0, 1 - Math.abs(r - distance) / 13) ** 2 / (distance || 1)
+          const i = 4 * (y * w + x)
+          pixels.data[i] = 128 - dx * bend
+          pixels.data[i + 1] = 128 - dy * bend
+          pixels.data[i + 3] = 255
+        }
+      }
+      ctx.putImageData(pixels, 0, 0)
+      image.setAttribute('href', canvas.toDataURL())
+    })
+    observer.observe(image.closest('nav'))
+    return () => observer.disconnect()
+  }, [])
+  return <svg width="0" height="0" aria-hidden="true" className="glass-defs">
+    <filter id="nav-lens" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+      <feImage ref={map} width="100%" height="100%" preserveAspectRatio="none" result="rim"/>
+      <feDisplacementMap in="SourceGraphic" in2="rim" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
   </svg>
 }
 
@@ -26,8 +69,28 @@ function WhatsApp() {
 
 export default function Header({ darkMode, toggleDarkMode }) {
   const menu = useRef(null)
+  const pill = useRef(null)
   const [active,setActive] = useState('hero')
   const [open,setOpen] = useState(false)
+
+  useLayoutEffect(() => {
+    const indicator = pill.current
+    const nav = indicator.parentElement
+    const link = nav.querySelector('.nav-side a[aria-current]')
+    const position = () => {
+      const rect = link.getBoundingClientRect()
+      if (!rect.width) return
+      const x = rect.left - nav.getBoundingClientRect().left - 15
+      indicator.style.transform = `translate3d(${x}px,-50%,0)`
+      indicator.style.width = `${rect.width + 30}px`
+    }
+    position()
+    // Font swaps and breakpoint changes can move links without a scroll.
+    const observer = new ResizeObserver(position)
+    observer.observe(nav)
+    nav.querySelectorAll('.nav-side a, .identity').forEach(item => observer.observe(item))
+    return () => observer.disconnect()
+  }, [active])
 
   useEffect(()=>{
     const sections = NAV_ITEMS.map(({to})=>document.getElementById(to))
@@ -92,6 +155,8 @@ export default function Header({ darkMode, toggleDarkMode }) {
         {NAV_ITEMS.slice(0,3).map(sectionLink)}
       </div>
       <Wordmark/>
+      <GlassLens/>
+      <span ref={pill} className="nav-pill" aria-hidden="true"/>
       <div className="nav-side">
         {NAV_ITEMS.slice(3).map(sectionLink)}
         <WhatsApp/>

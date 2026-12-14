@@ -38,6 +38,7 @@ export default function Hero() {
 
   const move = step => setIndex(i=>(i+step+looks.length)%looks.length)
   return <section ref={gallery} id="hero" aria-label="Fashion gallery"
+    style={{'--hero-art': 'url(/assets/' + looks[index][0] + '.jpg)'}}
     onTouchStart={e=>{touch.current=e.touches.length===1 ? e.touches[0] : null}}
     onTouchCancel={()=>{touch.current=null}}
     onTouchEnd={e=>{

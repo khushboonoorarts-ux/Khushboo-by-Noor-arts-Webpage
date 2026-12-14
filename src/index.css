@@ -173,7 +173,23 @@ body,.dark body { background:var(--ivory) }
 /* Campaign and editorial rhythm */
 body {overflow-x:clip}
 main,footer {color:var(--ink)}
-#hero {overflow:hidden}
+#hero {overflow:hidden;--lift:62px}
+#hero::before {
+  content:"";position:absolute;inset:-12px -12px auto;z-index:-4;
+  height:calc(var(--lift) + 32px);
+  background:var(--hero-art) 64% top/cover;
+  filter:blur(10px)
+}
+#hero .campaign {top:var(--lift);mask-image:linear-gradient(transparent,#000 22px)}
+@media(min-width:761px) {
+  #hero {height:calc(clamp(570px,46vw,850px) + 76px);padding-top:90px}
+  #hero .campaign {height:calc(100% - var(--lift))}
+}
+@media(max-width:760px) {
+  #hero {--lift:50px;padding-top:calc(clamp(255px,65vw,390px) + var(--lift))}
+  #hero::before {background-position:78% top;background-size:auto clamp(325px,82vw,475px)}
+  #hero::after {top:var(--lift)}
+}
 /* Hold the outgoing photo behind the incoming one to avoid a pale flash. */
 .campaign {opacity:0;z-index:-3;transition:opacity 0s .85s}
 .campaign.selected {opacity:1;z-index:-2;transition:opacity .85s ease-in-out}

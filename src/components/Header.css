@@ -4,10 +4,66 @@
   top: 0;
   z-index: 45;
   color: var(--ink);
-  background: var(--ivory);
-  box-shadow: 0 3px 16px #42101609;
-  border-bottom: 1px solid #ab834944;
+  pointer-events:none;
+  padding-top:14px;
+  margin-bottom:calc(-1 * var(--bar));
   height: var(--bar);
+}
+.mast > * {pointer-events:auto}
+.glass-defs {position:absolute;pointer-events:none}
+.mast .primary-nav {
+  position:relative;
+  width:min(94%,1650px);
+  height:76px;
+  padding:0 17px;
+  border-radius:999px;
+  --glass:rgba(255,248,234,.56);
+  --glint:rgba(255,255,255,.92);
+  box-shadow:0 10px 32px #380f211a,0 2px 5px #431c1612,0 0 0 1px #7f492717;
+}
+.dark .primary-nav {--glass:rgba(31,14,24,.72);--glint:rgba(255,240,218,.48)}
+.primary-nav::before,.primary-nav::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+}
+.primary-nav::before {
+  z-index:-1;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(14px) saturate(155%);
+  backdrop-filter:blur(14px) saturate(155%);
+}
+@supports (backdrop-filter:url(#nav-lens)) {
+  .primary-nav::before {backdrop-filter:blur(8px) saturate(160%) url(#nav-lens)}
+}
+.primary-nav::after {
+  background:linear-gradient(115deg,#ffffff24,transparent 24% 70%,#ffffff19);
+  box-shadow:inset 0 1.5px 1px var(--glint),inset 1.5px 0 2px #ffffff85,
+    inset -1px -1px 1px #fff9,inset 0 -3px 6px #70371412,inset 0 5px 10px #ffffff21;
+}
+.primary-nav :is(button,.chat-link) {box-shadow:inset 0 1px 2px #fffc,0 2px 6px #3d10251a}
+.primary-nav button {background:#ffffff24}
+.primary-nav .chat-link {background:linear-gradient(150deg,#ac385b,var(--wine) 65%,#510b23)}
+.nav-pill {
+  position:absolute;top:50%;left:0;height:42px;pointer-events:none;
+  z-index:-1;border-radius:40px;
+  background:#ffffff36;box-shadow:inset 0 1px 1px #fffb,0 2px 5px #4b122010;
+}
+.dark .nav-pill {background:#ffffff12}
+@media(min-width:1080px) and (prefers-reduced-motion:no-preference) {
+  .nav-pill {transition:transform .52s cubic-bezier(.22,.82,.21,1),width .44s cubic-bezier(.22,.82,.21,1)}
+}
+@media(max-width:760px) {
+  .mast {padding-top:9px}
+  .mast .primary-nav {height:58px;padding:0 8px;width:calc(100% - 22px)}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .mast .primary-nav::before {background:var(--ivory);backdrop-filter:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .primary-nav::before {background:var(--ivory)}
 }
 .primary-nav,.menu-top {
   display: grid;
@@ -32,21 +88,17 @@
   transition:color .25s;
 }
 .nav-side a:not(.chat-link) svg {display:none}
-.nav-side a:not(.chat-link)::after {
+.nav-pill::after {
   content:'';
   position:absolute;
   left:50%;
-  bottom:3px;
+  bottom:1px;
   width:6px;
   height:6px;
   background:var(--brass);
-  transform:translateX(-50%) rotate(45deg) scale(0);
-  transition:transform .35s cubic-bezier(.2,.8,.3,1.45);
+  transform:translateX(-50%) rotate(45deg);
 }
 .nav-side a:not(.chat-link):is(:hover,:focus-visible,[aria-current]) {color:var(--accent)}
-.nav-side a:not(.chat-link):is(:hover,:focus-visible,[aria-current])::after {
-  transform:translateX(-50%) rotate(45deg) scale(1);
-}
 .identity {
   gap:11px;
   color:var(--accent);
@@ -88,6 +140,7 @@
   .nav-side:first-child {padding-right:3%}
 }
 @media(max-width:1079px) {
+  .nav-pill {display:none}
   .primary-nav {column-gap:8px}
   .nav-side>a:not(.chat-link),.nav-side .theme-switch {display:none}
   .nav-side:last-child {justify-content:flex-end}
