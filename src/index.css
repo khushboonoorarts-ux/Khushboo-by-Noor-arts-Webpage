@@ -417,8 +417,9 @@ footer {position:relative;z-index:1;padding:0}
 footer:before {content:'';position:absolute;bottom:100%;width:100%;height:56px;background:#380916;pointer-events:none}
 .endpaper {display:flex;flex-direction:column;min-height:calc(100svh - var(--bar) - 32px);padding-bottom:max(28px,env(safe-area-inset-bottom))}
 .panorama {flex-grow:1;position:relative;isolation:isolate;height:clamp(360px,38vw,730px);overflow:hidden;background:var(--footer-base)}
-.panorama img,.panorama:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.panorama:after {content:'';background:linear-gradient(#37051777,transparent 53%,#26081000 70%,var(--footer-base) 98%);z-index:-1}
+/* Stop the photo inside the opaque fade so fractional pixel rounding cannot expose a bright row. */
+.panorama img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;clip-path:inset(0 0 4px)}
+.panorama:after {content:'';position:absolute;inset:0 0 -2px;z-index:-1;background:linear-gradient(#37051777,transparent 53%,#26081000 70%,var(--footer-base) calc(100% - 10px))}
 .night-title {position:absolute;top:10%;width:100%;text-align:center;font-size:clamp(72px,9vw,170px);color:#ffe7b9;text-shadow:0 3px 24px #410615}
 .night-title svg {width:clamp(32px,3.7vw,66px);margin:0 auto .1em}
 .night-title small {margin-top:.65em}
@@ -437,7 +438,7 @@ footer:before {content:'';position:absolute;bottom:100%;width:100%;height:56px;b
 @media(max-width:760px){
   .panorama {height:clamp(320px,83vw,420px)}
   .panorama img {object-position:74% bottom}
-  .panorama:after {background:linear-gradient(#400618e6, #400618a3 40%,transparent 64%,var(--footer-base) 98%)}
+  .panorama:after {background:linear-gradient(#400618e6, #400618a3 40%,transparent 64%,var(--footer-base) calc(100% - 10px))}
   .night-title {font-size:clamp(64px,18vw,100px);top:11%}
   .footline {justify-content:center;padding-top:24px}
   .foot-address {display:none}
