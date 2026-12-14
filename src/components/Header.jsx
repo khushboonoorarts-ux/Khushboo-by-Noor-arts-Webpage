@@ -162,17 +162,20 @@ export default function Header({ darkMode, toggleDarkMode }) {
         <WhatsApp/>
       </div>
     </nav>
-    <dialog ref={menu} id="mobile-menu" aria-label="Site menu" onClose={()=>setOpen(false)}>
+    <dialog ref={menu} id="mobile-menu" aria-label="Site menu" onClose={()=>setOpen(false)}
+      onClick={event=>{if(event.target===event.currentTarget) closeMenu()}}>
       <div className="menu-sheet">
         <div className="menu-top">
           <button aria-label="Close menu" onClick={closeMenu}><FiX/></button>
           <Wordmark onClick={closeMenu}/>
           {theme}
         </div>
-        <nav aria-label="Mobile">{NAV_ITEMS.map(sectionLink)}</nav>
-        <div className="menu-fabric">
-          <span>Azam Market, Lahore</span>
-          <WhatsApp/>
+        <div className="menu-panel">
+          <nav aria-label="Mobile">{NAV_ITEMS.map(sectionLink)}</nav>
+          <div className="menu-fabric">
+            <span>Azam Market, Lahore</span>
+            <WhatsApp/>
+          </div>
         </div>
       </div>
     </dialog>

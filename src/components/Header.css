@@ -169,45 +169,87 @@ html:has(#mobile-menu[open]) {overflow:hidden}
   max-height:none;
   overflow:auto;
   overscroll-behavior:contain;
-  background:var(--ivory);
+  background:transparent;
   color:var(--ink);
+  --sheet:rgba(255,248,236,.74);
+  --rim:#ffffffe0;
+  --bubble:#ffffff59;
+  --unfold:cubic-bezier(.2,.85,.22,1);
 }
-.menu-sheet {min-height:100%;display:flex;flex-direction:column}
-.menu-top {height:var(--bar);flex:none;margin:0 auto}
-.menu-top .theme-switch {justify-self:end}
-.menu-top button:first-child {font-size:25px}
-.menu-sheet nav {
-  width:min(86%,640px);
-  margin:auto;
-  padding:24px 0 36px;
+.dark #mobile-menu {--sheet:rgba(32,14,24,.81);--rim:#fff2dd65;--bubble:#ffffff14}
+#mobile-menu::backdrop {background:#26091438}
+.mast:has(#mobile-menu[open]) .primary-nav {visibility:hidden}
+.menu-sheet {
+  width:min(calc(100% - 22px),560px);
+  margin:max(9px,env(safe-area-inset-top)) auto calc(16px + env(safe-area-inset-bottom));
 }
+.menu-top,.menu-panel {
+  background:linear-gradient(125deg,#ffffff1c,transparent 45%),var(--sheet);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1.5px 1px var(--rim),inset 1px 0 2px #fff7,
+    inset -1px -1px 1px #fff6,inset 0 -4px 9px #54220a10,0 12px 32px #36061a22;
+}
+.menu-top {height:58px;width:100%;padding:0 8px;border-radius:60px}
+.menu-top button {background:var(--bubble);box-shadow:inset 0 1px 1px var(--rim),0 2px 8px #34132212}
+.menu-top .theme-switch {justify-self:end;border:0}
+.menu-top button:first-child {font-size:23px;color:var(--accent)}
+.menu-panel {margin-top:10px;padding:14px;border-radius:32px;transform-origin:50% 0}
 .menu-sheet nav a {
   display:flex;
-  justify-content:space-between;
   align-items:center;
   gap:16px;
-  min-height:54px;
-  padding:clamp(10px,1.6dvh,22px) 0;
-  border-bottom:1px solid #ac814e44;
-  font:500 clamp(32px,5dvh,54px)/1.1 var(--display);
-  letter-spacing:-.04em;
+  min-height:clamp(48px,8dvh,76px);
+  padding:6px 16px;
+  font:500 clamp(29px,4.6dvh,42px)/1.1 var(--display);
+  letter-spacing:-.035em;
+  border-radius:40px;
 }
-.menu-sheet nav a[aria-current] {font-style:italic;color:var(--accent)}
-.menu-sheet nav svg {width:21px;color:#a27947}
-.menu-sheet nav [aria-current] svg {width:9px;height:9px;transform:rotate(45deg);background:var(--brass);margin-right:6px}
+.menu-sheet nav {counter-reset:section}
+.menu-sheet nav a::before {
+  counter-increment:section;content:counter(section,decimal-leading-zero);
+  font:600 10px var(--body);letter-spacing:.1em;color:var(--accent);
+}
+.menu-sheet nav a[aria-current] {
+  font-style:italic;color:var(--accent);background:var(--bubble);
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 1px #ab895337,0 3px 12px #4710200c;
+}
+.menu-sheet nav svg {margin-left:auto;width:19px;color:var(--accent)}
+.menu-sheet nav [aria-current] svg {width:8px;height:8px;transform:rotate(45deg);background:var(--brass);margin-right:6px}
 .menu-fabric {
-  justify-content:space-between;
-  gap:12px;
-  padding:36px 7% calc(36px + env(safe-area-inset-bottom));
+  justify-content:space-between;gap:8px;
+  margin-top:12px;padding:12px 12px 12px 18px;border-radius:22px;
   color:#fff4db;
   background:linear-gradient(100deg,#3d0017e0,#44021866),url('/assets/silk.jpg') center 55% / cover;
-  font:italic 500 clamp(20px,5.6vw,32px)/1.1 var(--display);
+  font:italic 500 clamp(19px,5.4vw,26px)/1.1 var(--display);
 }
-.menu-fabric .chat-link {background:var(--ivory);color:var(--accent);width:auto;gap:7px;border-radius:30px;padding:0 14px;font-size:19px}
+.menu-fabric .chat-link {background:#fff8eb;color:var(--wine);width:auto;gap:6px;border-radius:30px;padding:0 12px;font-size:19px}
 .menu-fabric .chat-link span {font:600 13px var(--body)}
-@media(prefers-reduced-motion:no-preference){
-  #mobile-menu[open] {animation:menu-in .33s ease-out}
-  #mobile-menu[open] nav a {animation:link-in .42s ease-out calc(var(--order)*42ms) backwards}
-  @keyframes menu-in {from{opacity:0;transform:translateY(-12px)}}
-  @keyframes link-in {from{opacity:0;transform:translateY(14px)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  #mobile-menu {--sheet:var(--ivory)}
+}
+@media(prefers-reduced-transparency:reduce) {
+  #mobile-menu {--sheet:var(--ivory)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* Keep the native dialog in the top layer while its glass fades away. */
+  #mobile-menu,#mobile-menu::backdrop {
+    opacity:0;
+    transition:opacity .23s ease,display .25s allow-discrete,overlay .25s allow-discrete;
+  }
+  #mobile-menu[open],#mobile-menu[open]::backdrop {opacity:1}
+  #mobile-menu:not([open]) .menu-panel {transform:translateY(-16px) scale(.965)}
+  .menu-panel {transition:transform .24s ease-in}
+  #mobile-menu[open] .menu-panel {animation:sheet-in .48s var(--unfold)}
+  #mobile-menu[open] .menu-top button:first-child svg {animation:turn-close .45s var(--unfold)}
+  #mobile-menu[open] nav a,#mobile-menu[open] .menu-fabric {
+    animation:link-in .37s var(--unfold) calc(55ms + var(--order,6)*34ms) backwards;
+  }
+  .menu-sheet nav a:active {background:var(--bubble)}
+  @starting-style {
+    #mobile-menu[open],#mobile-menu[open]::backdrop {opacity:0}
+  }
+  @keyframes sheet-in {from{opacity:0;transform:translateY(-20px) scale(.96,.88)}}
+  @keyframes turn-close {from{transform:rotate(-90deg) scale(.65)}}
+  @keyframes link-in {from{opacity:0;transform:translateY(-10px)}}
 }
