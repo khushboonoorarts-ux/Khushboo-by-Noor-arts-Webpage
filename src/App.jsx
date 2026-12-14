@@ -14,19 +14,12 @@ import SEO from './components/SEO'
 import LegalModal from './components/LegalModal'
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false)
+  const [darkMode, setDarkMode] = useState(() => document.documentElement.classList.contains('dark'))
   const [legalModal, setLegalModal] = useState({ open: false, type: null })
 
   useEffect(() => {
 
     const stopReveals = observeReveals(document.querySelectorAll('[data-rise], #hero .intro, .footer-edge'))
-
-    // Check for saved theme preference
-    const savedTheme = localStorage.getItem('darkMode')
-    if (savedTheme === 'true') {
-      setDarkMode(true)
-      document.documentElement.classList.add('dark')
-    }
 
     return stopReveals
   }, [])
@@ -34,18 +27,18 @@ function App() {
   const toggleDarkMode = () => {
     const newMode = !darkMode
     setDarkMode(newMode)
-    localStorage.setItem('darkMode', newMode.toString())
-    if (newMode) {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
+    document.documentElement.classList.toggle('dark', newMode)
+    try {
+      localStorage.setItem('darkMode', String(newMode))
+    } catch {
+      // Keep the current theme usable when browser storage is unavailable.
     }
   }
 
   return (
     <HelmetProvider>
       <SEO />
-      <div className="relative min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-500">
+      <div className="relative min-h-screen text-[color:var(--ink)] transition-colors duration-500">
 
         <LoadingScreen />
         <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />

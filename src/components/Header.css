@@ -21,7 +21,7 @@
   --glint:rgba(255,255,255,.92);
   box-shadow:0 10px 32px #380f211a,0 2px 5px #431c1612,0 0 0 1px #7f492717;
 }
-.dark .primary-nav {--glass:rgba(31,14,24,.72);--glint:rgba(255,240,218,.48)}
+.dark .primary-nav {--glass:rgba(29,15,26,.76);--glint:rgba(255,240,218,.48)}
 .primary-nav::before,.primary-nav::after {
   content:"";
   position:absolute;
@@ -176,7 +176,7 @@ html:has(#mobile-menu[open]) {overflow:hidden}
   --bubble:#ffffff59;
   --unfold:cubic-bezier(.2,.85,.22,1);
 }
-.dark #mobile-menu {--sheet:rgba(32,14,24,.81);--rim:#fff2dd65;--bubble:#ffffff14}
+.dark #mobile-menu {--sheet:rgba(33,18,30,.80);--rim:#fff2dd65;--bubble:#ffffff14}
 #mobile-menu::backdrop {background:#26091438}
 .mast:has(#mobile-menu[open]) .primary-nav {visibility:hidden}
 .menu-sheet {
@@ -223,7 +223,7 @@ html:has(#mobile-menu[open]) {overflow:hidden}
   background:linear-gradient(100deg,#3d0017e0,#44021866),url('/assets/silk.jpg') center 55% / cover;
   font:italic 500 clamp(19px,5.4vw,26px)/1.1 var(--display);
 }
-.menu-fabric .chat-link {background:#fff8eb;color:var(--wine);width:auto;gap:6px;border-radius:30px;padding:0 12px;font-size:19px}
+.menu-fabric .chat-link {background:var(--glass-gold);color:var(--wine-deep);width:auto;gap:6px;border-radius:30px;padding:0 12px;font-size:19px}
 .menu-fabric .chat-link span {font:600 13px var(--body)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   #mobile-menu {--sheet:var(--ivory)}

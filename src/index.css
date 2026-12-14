@@ -37,8 +37,7 @@ body {
 }
 
 .dark body {
-  background-color: #05080f;
-  color: #e2e8f0;
+  color:var(--ink);
 }
 
 h1,
@@ -57,7 +56,7 @@ h6 {
 .dark h4,
 .dark h5,
 .dark h6 {
-  color: #ffffff;
+  color:var(--ink);
 }
 
 /* Custom scrollbar */
@@ -66,7 +65,7 @@ h6 {
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #0a0f1a;
+  background: var(--ivory);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -75,7 +74,7 @@ h6 {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #955b66;
   border: 2px solid #0a0f1a;
 }
 
@@ -89,7 +88,13 @@ h6 {
 
 /* Storefront */
 :root { --ink:#352022; --accent:var(--wine); --bar:94px }
-.dark { --ink:#fff4e7; --accent:#f5c99a; --ivory:#21171c }
+.dark {
+  color-scheme:dark;
+  --ink:#f7eae1;
+  --accent:#f0bc92;
+  --brass:#d8a673;
+  --ivory:#19121a;
+}
 html { scroll-padding-top:var(--bar) }
 body,.dark body { background:var(--ivory) }
 .wine,.actions,.paging,.kicker,.ornament {display:flex;align-items:center}
@@ -530,13 +535,20 @@ button,.wine,.chat-link {touch-action:manipulation}
 :root {
   --glass-edge:inset 0 1.5px 1px #ffffffbd,inset 1px 0 2px #ffffff52,
     inset 0 -2px 4px #51152a10,0 0 0 1px #703c281c,0 4px 14px #4713240e;
-  --glass-clear:linear-gradient(140deg,#ffffffa8,#fff8ec52 56%,#fffdfa88);
+  --glass-clear:linear-gradient(150deg,#f7dfc993,#e1ab8740 54%,#d99b803b);
+  --glass-gold:linear-gradient(155deg,#ffe2be,#efb789 54%,#d9956f);
+  --glass-photo:linear-gradient(145deg,#ffe3c6ef,#efbd9ac9 65%,#e7ad88e8);
   --glass-wine:linear-gradient(165deg,#b34463 0%,#912844 36%,#761733 72%,#64102c);
   --glass-night:linear-gradient(145deg,#ffffff20,#ffffff09 60%,#ffdebb15);
   --glass-rim:inset 0 1.5px 1px #ffffff70,inset 1px 0 2px #ffffff2e,
     inset 0 -2px 4px #28000e29,0 0 0 1px #ffdfbc30,0 5px 13px #31031519;
 }
-.dark {--glass-clear:var(--glass-night);--glass-edge:var(--glass-rim)}
+.dark {
+  --glass-photo:linear-gradient(145deg,#432637e8,#20131dde 70%,#432636ed);
+  --glass-clear:linear-gradient(145deg,#fec99a21,#d59db510 55%,#efad831c);
+  --glass-edge:inset 0 1px 1px #ffdfc451,inset 1px 0 2px #ffded620,
+    inset 0 -2px 5px #10071366,0 0 0 1px #edbd9a2b,0 6px 18px #08040b38;
+}
 .wine,.primary-nav .chat-link,.preview-copy fieldset button[aria-pressed=true],
 .atlas[data-open="true"] .map-toolbar button {
   background:var(--glass-wine);
@@ -544,9 +556,9 @@ button,.wine,.chat-link {touch-action:manipulation}
   color:#fffaf2;
   border-color:transparent;
 }
-.dark :is(#location,#contact) .wine,.dark .nav-side .chat-link,
+.dark .wine,.dark .nav-side .chat-link,
 .dark .preview-copy fieldset button[aria-pressed=true] {
-  background:linear-gradient(160deg,#fff4db,#f5c99a 65%,#e5ad76);
+  background:var(--glass-gold);
   color:#451325;
 }
 #collaborations button,.directory label,.range-link,.dismiss-legal,
@@ -560,7 +572,7 @@ button,.wine,.chat-link {touch-action:manipulation}
 }
 .directory input::placeholder {color:var(--ink);opacity:.7}
 #hero .actions a:last-child,.paging button,.enlarge,.preview-close,.map-toolbar button {
-  background:linear-gradient(145deg,#fffc,#fff5e794 65%,#fff9);
+  background:var(--glass-photo);
   color:var(--wine-deep);
   border-color:transparent;
   box-shadow:inset 0 1.5px 1px #fffe,inset 0 -2px 3px #8e482513,
@@ -609,4 +621,50 @@ button,.wine,.chat-link {touch-action:manipulation}
   #hero .actions a:last-child,.paging button,.enlarge,.preview-close,.atlas[data-open="false"] .map-toolbar button {
     background:#fffaf2;color:var(--wine-deep);backdrop-filter:none;
   }
+}
+
+/* Plum and copper surfaces */
+.dark #hero {--accent:#ffc397;background:var(--ivory);color:var(--ink)}
+.dark #hero h1 {color:var(--ink)}
+.dark #hero::after {
+  background:linear-gradient(90deg,#170e19fa 0%,#21101ee8 30%,#24111d99 48%,#200e1912 72%),
+    linear-gradient(0deg,#180d1880,transparent 28%);
+}
+.dark .paging i {background:#ffdbb744}
+.dark .paging i::before {background:var(--accent)}
+.dark #about {background:linear-gradient(125deg,#321726,#42182a)}
+.dark #location {background:linear-gradient(135deg,#2e1d27,#211620)}
+.dark #collaborations {background:radial-gradient(ellipse at top,#36212f,transparent 80%)}
+.dark .brands {border:0;gap:10px;--cell:calc(25% - 8px)}
+.dark .brands a {
+  border:0;border-radius:20px;color:var(--ink);background:var(--glass-clear);
+  box-shadow:var(--glass-edge);
+}
+.dark .brand-mark {
+  width:84%;max-width:174px;border-radius:12px;mix-blend-mode:normal;
+  background:#efdfcd;color:#52182b;
+}
+.dark .brand-mark img {mix-blend-mode:multiply;scale:.84}
+.dark .brand-mark .wordmark {scale:.88}
+.brand-mark img[src$="/brand-logo-2.png"] {clip-path:inset(5%)}
+.dark .brand-name svg,.dark .ornament {color:var(--accent)}
+.dark .collection-preview {box-shadow:var(--glass-edge),0 24px 80px #08030999}
+.dark #hero .actions a:last-child,.dark .paging button,.dark .enlarge,
+.dark .preview-close,.dark .map-toolbar button {
+  color:var(--accent);box-shadow:var(--glass-edge);
+}
+.dark .atlas[data-open="true"] .map-toolbar button {background:var(--glass-gold);color:#361625}
+.dark .directory input::placeholder {color:var(--ink)}
+.dark #contact :is(input,textarea) {caret-color:var(--accent)}
+.dark .primary-nav .nav-pill {background:var(--glass-clear);box-shadow:var(--glass-edge)}
+@media(max-width:900px) {
+  .dark .brands {--cell:calc(50% - 5px)}
+}
+@media(max-width:760px) {
+  .dark #hero::after {background:linear-gradient(transparent 34%,#19121a55 54%,var(--ivory) 85%)}
+  .dark .brands a {border-radius:16px}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .dark #hero .actions a:last-child,.dark .paging button,.dark .enlarge,
+  .dark .preview-close,.dark .atlas[data-open="false"] .map-toolbar button {background:var(--ivory)}
 }

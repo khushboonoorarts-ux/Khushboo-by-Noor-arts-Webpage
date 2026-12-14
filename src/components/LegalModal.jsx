@@ -17,7 +17,7 @@ const LegalModal = ({ isOpen, type, onClose }) => {
           onClick={onClose}
         >
           <motion.div
-            className="relative w-full max-w-2xl bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-6 sm:p-8 text-left overflow-y-auto max-h-[80vh]"
+            className="relative w-full max-w-2xl bg-[var(--ivory)] text-[color:var(--ink)] rounded-2xl shadow-2xl p-6 sm:p-8 text-left overflow-y-auto max-h-[80vh]"
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
@@ -25,7 +25,7 @@ const LegalModal = ({ isOpen, type, onClose }) => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-4 sm:mb-6">
-              <h3 className="text-xl sm:text-2xl font-serif text-magenta dark:text-gold">
+              <h3 className="text-xl sm:text-2xl font-serif text-[color:var(--accent)]">
                 {title}
               </h3>
               <button
@@ -39,7 +39,7 @@ const LegalModal = ({ isOpen, type, onClose }) => {
             </div>
 
             {isPrivacy ? (
-              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-gray-700 dark:text-gray-300">
+              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-inherit">
                 <p>
                   Khushboobynoorarts respects your privacy. Any personal information collected through this website, such as name, contact details, 
                   or business information, is used only to process inquiries, orders, and provide our services.
@@ -48,12 +48,12 @@ const LegalModal = ({ isOpen, type, onClose }) => {
                   We do not sell, rent, or share your personal data with third parties, except where required for order fulfillment, shipping, or by law.
                    We take reasonable measures to protect your information.
                 </p>
-                <p className="italic text-gray-500 dark:text-gray-400">
+                <p className="italic opacity-80">
                   By using this website, you consent to this Privacy Policy.
                 </p>
               </div>
             ) : (
-              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-gray-700 dark:text-gray-300">
+              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-inherit">
                 <p>
                   By accessing or using this website, you agree to the following terms. Khushboobynoorarts deals in the wholesale, bulk supply, and export of ladies suits.
                    All product images and descriptions are for reference only and may vary slightly.
@@ -63,7 +63,7 @@ const LegalModal = ({ isOpen, type, onClose }) => {
 
                     For export orders, buyers are responsible for applicable customs duties, taxes, and clearance charges. Khushboobynoorarts is not liable for delays caused by logistics, customs, or unforeseen circumstances.
                 </p>
-                <p className="italic text-gray-500 dark:text-gray-400">
+                <p className="italic opacity-80">
                   All website content and designs are the intellectual property of Khushboobynoorarts. Unauthorized use is prohibited. These terms are governed by applicable local laws.
                 </p>
               </div>
