@@ -156,7 +156,7 @@ html:has(.collection-preview[open]) {overflow:hidden}
     padding:clamp(20px,5.5vw,30px) 0;
     border-top:1px solid #a57b5252;
   }
-  .lookbook article.revealed {animation-delay:0s}
+  .lookbook article {--entry-delay:0ms}
   .lookbook .cover {
     grid-row:1 / 4;
     height:100%;

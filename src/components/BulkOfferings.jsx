@@ -49,7 +49,7 @@ export default function BulkOfferings() {
     <h2 id="collections-title" data-rise>Our <em>Collections</em></h2>
     <div className="lookbook">
       {collections.map((item,i) =>
-        <article key={item.image} id={'range-'+item.image} data-rise style={{'--delay':i*65+'ms'}}>
+        <article key={item.image} id={'range-'+item.image} data-rise style={{'--delay':i*48+'ms'}}>
           <button className="cover" aria-label={'Preview '+item.title} aria-haspopup="dialog"
             onClick={()=>{setOption('');setPreview(item)}}>
             <img src={'/assets/'+item.image+'.jpg'} alt={item.alt} loading="lazy" decoding="async"/>

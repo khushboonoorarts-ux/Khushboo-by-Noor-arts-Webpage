@@ -1,5 +1,5 @@
 import { observeReveals } from '../observeReveals'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useLayoutEffect, useRef } from 'react'
 import { FiArrowUpRight, FiSearch } from 'react-icons/fi'
 import { COLLABORATIONS, CONTACT } from '../constants'
 import { Flower } from './Header'
@@ -8,8 +8,14 @@ export default function Collaborations(){
   const grid = useRef(null)
   const [query,setQuery] = useState('')
   const [all,setAll] = useState(false)
-  useEffect(() => observeReveals(grid.current.children), [query,all])
+
   const term = query.trim().toLowerCase().replaceAll('.', '')
+  useLayoutEffect(() => {
+    const cards = [...grid.current.children]
+    const toggle = grid.current.nextElementSibling
+    if (toggle?.matches('button')) cards.push(toggle)
+    return observeReveals(cards)
+  }, [term, all])
   const matches = COLLABORATIONS.brands.filter(({name, aliases = ''}) =>
     (name + ' ' + aliases).toLowerCase().replaceAll('.', '').includes(term)
   )
@@ -23,9 +29,9 @@ export default function Collaborations(){
     </div>
     <div ref={grid} className="brands" id="brand-list">
       {matches.slice(0,all||term?matches.length:8).map(({name,logo,logoWidth},i)=>
-        <a key={name} style={{'--stagger':(i%4)*45+'ms'}} target="_blank" rel="noreferrer" href={'https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Hello, which '+name+' designs are available for wholesale?')} aria-label={'Ask about '+name+' on WhatsApp'}>
+        <a key={name} style={{'--delay':(i%4)*32+'ms','--pair-delay':(i%2)*32+'ms'}} target="_blank" rel="noreferrer" href={'https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent('Hello, which '+name+' designs are available for wholesale?')} aria-label={'Ask about '+name+' on WhatsApp'}>
           <span className="brand-mark" aria-hidden="true">
-            {logo && <img loading="lazy" src={logo} alt="" className={logoWidth ? "wordmark" : undefined} style={{width:logoWidth}} onError={e=>{e.currentTarget.hidden=true}}/>}
+            {logo && <img loading="lazy" decoding="async" src={logo} alt="" className={logoWidth ? "wordmark" : undefined} style={{width:logoWidth}} onError={e=>{e.currentTarget.hidden=true}}/>}
             <i>{name.split(' ').map(word=>word[0]).join('')}</i>
           </span>
           <span className="brand-name">{name}<FiArrowUpRight aria-hidden="true"/></span>

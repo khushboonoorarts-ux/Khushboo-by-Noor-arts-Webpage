@@ -1,5 +1,5 @@
 import { observeReveals } from './observeReveals'
-import { useState, useEffect } from 'react'
+import { useState, useLayoutEffect } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
 import Header from './components/Header'
 import LoadingScreen from './components/LoadingScreen'
@@ -17,7 +17,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(() => document.documentElement.classList.contains('dark'))
   const [legalModal, setLegalModal] = useState({ open: false, type: null })
 
-  useEffect(() => {
+  useLayoutEffect(() => {
 
     const stopReveals = observeReveals(document.querySelectorAll('[data-rise], #hero .intro, .footer-edge'))
 
